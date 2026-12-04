@@ -32,7 +32,9 @@ def considered(path: Path) -> bool:
     if path.as_posix() in {"config/platform.yaml", "security/exceptions.json"}:
         return False
     return (parts[0] in TREES and
-            (path.suffix in SUFFIXES or name in {".terraform.lock.hcl", "Dockerfile", ".dockerignore"}))
+            (path.suffix in SUFFIXES
+             or (parts[0] == "assets" and path.suffix == ".png")
+             or name in {".terraform.lock.hcl", "Dockerfile", ".dockerignore"}))
 
 
 def package(output: Path, *, sbom: Path | None = None) -> Path:

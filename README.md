@@ -1,4 +1,4 @@
-![AWS DevSecOps Platform](assets/banner.svg)
+![AWS DevSecOps Platform with a gold griffin on a navy background.](assets/banner.svg)
 
 # AWS DevSecOps Platform
 
@@ -87,6 +87,11 @@ The Windows installer was exercised locally. Linux-native installation, Docker-e
 
 The v1.0.0 distribution candidate includes the complete source, an SPDX inventory and per-file checksums. Obtain the ZIP and outer checksum from the [release assets](https://github.com/emanuelgm1998-byte/aws-devsecops-platform/releases/tag/v1.0.0). The buyer operates the infrastructure in their own account. Final commercial licensing and redistribution terms remain subject to the owner’s decision. [Commercial scope](docs/COMMERCIAL.md) · [License status](LICENSE)
 
-## Author
+## Author and credentials
 
 **Emanuel Gonzalez Michea** · [GitHub](https://github.com/emanuelgm1998-byte) · [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+
+Select a badge to verify the credential on Credly.
+
+<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" width="126" height="126" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a>
+<a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" width="126" height="126" alt="CompTIA Security+ ce Certification" title="CompTIA Security+ ce Certification"></a>

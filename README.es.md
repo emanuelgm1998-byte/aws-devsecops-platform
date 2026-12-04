@@ -1,4 +1,4 @@
-![AWS DevSecOps Platform](assets/banner.svg)
+![AWS DevSecOps Platform con un grifo dorado sobre fondo azul marino.](assets/banner.es.svg)
 
 # AWS DevSecOps Platform
 
@@ -56,4 +56,11 @@ La entrega pasó **26 comprobaciones locales**, incluidas las suites de Python y
 
 La versión candidata incluye código completo, inventario SPDX y sumas de verificación. La licencia comercial definitiva está pendiente de decisión del propietario. [Informe de ingeniería](FINAL-ENGINEERING-REPORT.md) · [Alcance comercial](docs/COMMERCIAL.md)
 
+## Autor y credenciales
+
 **Emanuel Gonzalez Michea** · [GitHub](https://github.com/emanuelgm1998-byte) · [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+
+Selecciona un sello para verificar la credencial en Credly.
+
+<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" width="126" height="126" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a>
+<a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" width="126" height="126" alt="CompTIA Security+ ce Certification" title="CompTIA Security+ ce Certification"></a>
