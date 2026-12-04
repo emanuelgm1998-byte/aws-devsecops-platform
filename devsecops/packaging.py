@@ -33,7 +33,7 @@ def considered(path: Path) -> bool:
         return False
     return (parts[0] in TREES and
             (path.suffix in SUFFIXES
-             or (parts[0] == "assets" and path.suffix == ".png")
+             or (path.suffix == ".png" and (parts[0] == "assets" or parts[:2] == ("architecture", "diagrams")))
              or name in {".terraform.lock.hcl", "Dockerfile", ".dockerignore"}))
 
 

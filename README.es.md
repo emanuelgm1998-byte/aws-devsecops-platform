@@ -16,7 +16,7 @@ Cuando los escaneos, la firma de imágenes y Terraform se administran por separa
 
 ## Arquitectura
 
-![Arquitectura del entorno local, GitHub Actions y la cuenta AWS del comprador](architecture/diagrams/high-level.svg)
+![Arquitectura del entorno local, GitHub Actions y la cuenta AWS del comprador](architecture/diagrams/high-level.png)
 
 El entorno local valida y empaqueta. GitHub Actions coordina los controles y la revisión futura. En AWS, el bootstrap administra el estado S3 y la federación OIDC. El stack de aplicación administra ECR, ECS y la red opcional según la configuración. [Diagramas y archivos editables](architecture/diagrams/README.md)
 

@@ -18,7 +18,7 @@ SaaS and platform teams often adopt CI, scanners, image signing and AWS deployme
 
 The workspace validates configuration, executes local checks and creates the distribution ZIP. GitHub Actions runs reusable CI and security checks and coordinates future approval. In the buyer’s AWS account, a bootstrap stack owns S3 state and OIDC federation. A separate workload stack owns the optional registry, network, ECS service and logging resources.
 
-![High-level architecture across the local workspace, GitHub Actions, and the buyer’s AWS account](architecture/diagrams/high-level.svg)
+![High-level architecture across the local workspace, GitHub Actions, and the buyer’s AWS account](architecture/diagrams/high-level.png)
 
 Follow the [delivery pipeline](architecture/diagrams/devsecops-pipeline.svg), [identity and OIDC](architecture/diagrams/identity-oidc.svg), or [AWS infrastructure](architecture/diagrams/aws-infrastructure.svg) through the [architecture guide and editable sources](architecture/diagrams/README.md).
 
