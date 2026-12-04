@@ -1,0 +1,62 @@
+platform:
+  name: "enterprise-devsecops"
+  version: "1.0.0"
+  profile: "professional"
+  mode: "development"
+aws:
+  region: "us-east-1"
+  environment: "production"
+  account_id: ""
+github:
+  organization: "customer-org"
+  repository: "customer-app"
+  branch: "main"
+integration:
+  mode: "standalone"
+  network:
+    vpc_id: ""
+    private_subnet_ids: []
+    public_subnet_ids: []
+    security_group_ids: []
+  kms_key_arn: ""
+  cloudtrail_arn: ""
+infrastructure:
+  create_vpc: false
+  enable_ecr: false
+  enable_ecs: false
+  enable_nat_gateway: false
+  enable_vpc_endpoints: false
+  enable_load_balancer: false
+  confirm_existing_private_connectivity: false
+  vpc_cidr: "10.90.0.0/16"
+  certificate_arn: ""
+  alb_ingress_cidrs: []
+  alb_logs_bucket: ""
+  flow_logs_bucket_arn: ""
+  enable_managed_waf: false
+  waf_logs_arn: ""
+  image_digest: ""
+security:
+  sast: true
+  sca: true
+  iac_scanning: true
+  secret_scanning: true
+  container_scanning: true
+  fail_on_critical: true
+  fail_on_high: true
+  policy_as_code: false
+supply_chain:
+  generate_sbom: true
+  sign_artifacts: true
+  verify_signatures: true
+deployment:
+  enabled: false
+  require_approval: true
+  automatic_apply: false
+  state_bucket: ""
+monitoring:
+  enabled: true
+  log_retention_days: 30
+reporting:
+  json: true
+  html: true

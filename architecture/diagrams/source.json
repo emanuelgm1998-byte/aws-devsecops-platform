@@ -1,0 +1,834 @@
+[
+  [
+    "high-level",
+    "High-level architecture",
+    [
+      [
+        "LOCAL WORKSPACE",
+        [
+          [
+            "Central YAML",
+            "schema and profile |select environment"
+          ],
+          [
+            "Python CLI",
+            "install · validate |report · package"
+          ],
+          [
+            "Local evidence",
+            "mock tests · scans |deterministic ZIP"
+          ]
+        ]
+      ],
+      [
+        "GITHUB ACTIONS",
+        [
+          [
+            "Reusable CI",
+            "pull requests |read permissions"
+          ],
+          [
+            "Protected delivery",
+            "manual request |GitHub review"
+          ],
+          [
+            "Supply chain",
+            "SBOM · attestation |signed digest"
+          ]
+        ]
+      ],
+      [
+        "BUYER AWS ACCOUNT",
+        [
+          [
+            "IAM federation",
+            "plan · deploy · publish",
+            "iam"
+          ],
+          [
+            "State and registry",
+            "S3 lock · ECR",
+            "s3"
+          ],
+          [
+            "Optional runtime",
+            "private ECS tasks",
+            "ecs"
+          ]
+        ]
+      ]
+    ],
+    [
+      [
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        2,
+        0
+      ],
+      [
+        1,
+        2,
+        2,
+        1
+      ],
+      [
+        2,
+        1,
+        2,
+        2
+      ]
+    ]
+  ],
+  [
+    "aws-infrastructure",
+    "AWS infrastructure",
+    [
+      [
+        "BOOTSTRAP STACK",
+        [
+          [
+            "GitHub OIDC",
+            "three roles |exact subjects",
+            "iam"
+          ],
+          [
+            "Terraform backend",
+            "S3 state · access logs |optional replication",
+            "s3"
+          ],
+          [
+            "Optional external trail",
+            "status in cloud pre-plan",
+            "cloudtrail"
+          ]
+        ]
+      ],
+      [
+        "WORKLOAD STACK",
+        [
+          [
+            "ECR registry",
+            "encrypted |immutable tags",
+            "ecr"
+          ],
+          [
+            "Optional Fargate",
+            "private tasks |circuit breaker",
+            "ecs"
+          ],
+          [
+            "Application logs",
+            "retention · required KMS",
+            "cloudwatch"
+          ]
+        ]
+      ],
+      [
+        "NETWORK CHOICES",
+        [
+          [
+            "Optional HTTPS ALB",
+            "ACM · WAF · access logs",
+            "elb"
+          ],
+          [
+            "Managed or existing VPC",
+            "private subnets |managed flow logs",
+            "vpc"
+          ],
+          [
+            "External references",
+            "subnets · SGs |KMS key"
+          ]
+        ]
+      ]
+    ],
+    [
+      [
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        2
+      ],
+      [
+        2,
+        0,
+        1,
+        1
+      ],
+      [
+        2,
+        1,
+        1,
+        1
+      ]
+    ]
+  ],
+  [
+    "devsecops-pipeline",
+    "DevSecOps pipeline",
+    [
+      [
+        "SOURCE",
+        [
+          [
+            "Pull request / push",
+            "untrusted validation"
+          ],
+          [
+            "Manual delivery",
+            "trusted branch |buyer opt-in"
+          ],
+          [
+            "Candidate release",
+            "manual · default branch"
+          ]
+        ]
+      ],
+      [
+        "MANDATORY CHECKS",
+        [
+          [
+            "Reusable validation",
+            "unit · YAML · mock IaC"
+          ],
+          [
+            "Reusable security",
+            "SAST · SCA · secrets |IaC · OPA · image"
+          ],
+          [
+            "Reports",
+            "sanitized outcomes |short retention"
+          ]
+        ]
+      ],
+      [
+        "CONTROLLED OUTPUT",
+        [
+          [
+            "Review plan",
+            "encrypted hand-off |plan hash"
+          ],
+          [
+            "Protected deploy",
+            "approved environment |short-lived identity",
+            "iam"
+          ],
+          [
+            "Distribution artifact",
+            "ZIP · SHA-256 |optional provenance"
+          ]
+        ]
+      ]
+    ],
+    [
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        2,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        2
+      ],
+      [
+        1,
+        1,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        2,
+        2,
+        2
+      ]
+    ]
+  ],
+  [
+    "software-supply-chain",
+    "Software supply chain",
+    [
+      [
+        "BUILD AND GATE",
+        [
+          [
+            "Pinned source",
+            "Git commit · lock files"
+          ],
+          [
+            "Container build",
+            "digest-pinned base"
+          ],
+          [
+            "Quality gates",
+            "Trivy · SCA · other scans"
+          ]
+        ]
+      ],
+      [
+        "APPROVED PUBLISHER",
+        [
+          [
+            "ECR registry",
+            "immutable commit tag",
+            "ecr"
+          ],
+          [
+            "Syft inventory",
+            "SPDX image SBOM"
+          ],
+          [
+            "Cosign keyless",
+            "signature + SBOM |OIDC identity"
+          ]
+        ]
+      ],
+      [
+        "VERIFY AND CONSUME",
+        [
+          [
+            "Check ECR image",
+            "exact immutable digest",
+            "ecr"
+          ],
+          [
+            "Check Sigstore evidence",
+            "exact workflow identity"
+          ],
+          [
+            "Optional ECS update",
+            "referenced digest only",
+            "ecs"
+          ]
+        ]
+      ]
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        2
+      ],
+      [
+        0,
+        2,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        2
+      ],
+      [
+        1,
+        2,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        2,
+        1
+      ],
+      [
+        2,
+        1,
+        2,
+        2
+      ]
+    ]
+  ],
+  [
+    "identity-oidc",
+    "Identity and OIDC",
+    [
+      [
+        "TRUSTED GITHUB SUBJECTS",
+        [
+          [
+            "Trusted branch",
+            "plan job subject"
+          ],
+          [
+            "Protected environment",
+            "deploy and publish"
+          ],
+          [
+            "OIDC token",
+            "aud: sts.amazonaws.com"
+          ]
+        ]
+      ],
+      [
+        "AWS IAM AND STS",
+        [
+          [
+            "Federation provider",
+            "exact issuer · aud · sub",
+            "iam"
+          ],
+          [
+            "Planning role",
+            "scoped reads + lock",
+            "iam"
+          ],
+          [
+            "Deployment / publisher",
+            "distinct role permissions",
+            "iam"
+          ]
+        ]
+      ],
+      [
+        "AUTHORIZED SCOPE",
+        [
+          [
+            "S3 state and lock",
+            "key-specific access",
+            "s3"
+          ],
+          [
+            "Workload resources",
+            "customer permissions |and boundary",
+            "ecs"
+          ],
+          [
+            "Registry push only",
+            "publisher role",
+            "ecr"
+          ]
+        ]
+      ]
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        1,
+        0,
+        2
+      ],
+      [
+        0,
+        2,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        2
+      ],
+      [
+        1,
+        1,
+        2,
+        0
+      ],
+      [
+        1,
+        2,
+        2,
+        1
+      ],
+      [
+        1,
+        2,
+        2,
+        2
+      ]
+    ]
+  ],
+  [
+    "installation-flow",
+    "Installation and configuration",
+    [
+      [
+        "DISTRIBUTION",
+        [
+          [
+            "Obtain ZIP",
+            "verify outer SHA-256"
+          ],
+          [
+            "Extract archive",
+            "validate internal hashes"
+          ],
+          [
+            "Local dependencies",
+            "Windows or Linux"
+          ]
+        ]
+      ],
+      [
+        "BUYER WORKSPACE",
+        [
+          [
+            "Select profile",
+            "Starter / Professional |Enterprise"
+          ],
+          [
+            "Central YAML",
+            "strict schema |safe defaults"
+          ],
+          [
+            "Render inputs",
+            "Terraform variables |CI and policy inputs"
+          ]
+        ]
+      ],
+      [
+        "DEVELOPMENT MODE",
+        [
+          [
+            "Preflight",
+            "dependency capabilities"
+          ],
+          [
+            "Validate and scan",
+            "mock AWS providers |security tool gates"
+          ],
+          [
+            "Generate evidence",
+            "JSON and optional HTML |no account access"
+          ]
+        ]
+      ]
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        2
+      ],
+      [
+        0,
+        2,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        2
+      ],
+      [
+        1,
+        2,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        2,
+        1
+      ],
+      [
+        2,
+        1,
+        2,
+        2
+      ]
+    ]
+  ],
+  [
+    "deployment-rollback",
+    "Deployment and recovery",
+    [
+      [
+        "PLAN AND APPROVAL",
+        [
+          [
+            "Development checks",
+            "CI and security complete"
+          ],
+          [
+            "Cloud plan",
+            "authorized role |private binary plan",
+            "iam"
+          ],
+          [
+            "Approve saved plan",
+            "review digest |protected environment"
+          ]
+        ]
+      ],
+      [
+        "GUARDED APPLY",
+        [
+          [
+            "Verify plan",
+            "SHA-256 · scope |no replacements"
+          ],
+          [
+            "Verify image",
+            "ECR digest · Cosign",
+            "ecr"
+          ],
+          [
+            "Apply and verify",
+            "ECS stable primary |circuit breaker",
+            "ecs"
+          ]
+        ]
+      ],
+      [
+        "RECOVERY",
+        [
+          [
+            "Automatic app fallback",
+            "ECS circuit breaker",
+            "ecs"
+          ],
+          [
+            "Manual app rollback",
+            "approved signed revision",
+            "ecs"
+          ],
+          [
+            "Infrastructure recovery",
+            "state review |new authorized plan",
+            "s3"
+          ]
+        ]
+      ]
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        2
+      ],
+      [
+        0,
+        2,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        2
+      ],
+      [
+        1,
+        2,
+        2,
+        0
+      ],
+      [
+        1,
+        2,
+        2,
+        1
+      ],
+      [
+        1,
+        2,
+        2,
+        2
+      ]
+    ]
+  ],
+  [
+    "product-integration",
+    "Product integration",
+    [
+      [
+        "ADOPTION PATHS",
+        [
+          [
+            "Standalone",
+            "reference repo and API"
+          ],
+          [
+            "Existing Git worktree",
+            "vendored quality job |conflict checks"
+          ],
+          [
+            "Existing AWS / foundation",
+            "owner-supplied values"
+          ]
+        ]
+      ],
+      [
+        "SHARED CONTRACT",
+        [
+          [
+            "Installer",
+            "dry-run and preserve"
+          ],
+          [
+            "YAML and profile",
+            "schema and dependencies"
+          ],
+          [
+            "External resource IDs",
+            "VPC · subnets · SGs |KMS · trail",
+            "vpc"
+          ]
+        ]
+      ],
+      [
+        "OPERATING BOUNDARIES",
+        [
+          [
+            "Application repository",
+            "CI and security"
+          ],
+          [
+            "Customer-owned AWS",
+            "bootstrap + optional app",
+            "iam"
+          ],
+          [
+            "External infrastructure",
+            "referenced resources |owner retains control",
+            "vpc"
+          ]
+        ]
+      ]
+    ],
+    [
+      [
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        2,
+        1,
+        2
+      ],
+      [
+        1,
+        0,
+        2,
+        0
+      ],
+      [
+        1,
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        2,
+        2,
+        2
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,27 @@
+flowchart LR
+    subgraph boundary0["SOURCE"]
+        direction TB
+        node00["Pull request / push<br/>untrusted validation"]
+        node01["Manual delivery<br/>trusted branch<br/>buyer opt-in"]
+        node02["Candidate release<br/>manual · default branch"]
+    end
+    subgraph boundary1["MANDATORY CHECKS"]
+        direction TB
+        node10["Reusable validation<br/>unit · YAML · mock IaC"]
+        node11["Reusable security<br/>SAST · SCA · secrets<br/>IaC · OPA · image"]
+        node12["Reports<br/>sanitized outcomes<br/>short retention"]
+    end
+    subgraph boundary2["CONTROLLED OUTPUT"]
+        direction TB
+        node20["Review plan<br/>encrypted hand-off<br/>plan hash"]
+        node21["Protected deploy<br/>approved environment<br/>short-lived identity"]
+        node22["Distribution artifact<br/>ZIP · SHA-256<br/>optional provenance"]
+    end
+    node00 --> node10
+    node01 --> node11
+    node02 --> node11
+    node10 --> node11
+    node11 --> node12
+    node11 --> node20
+    node20 --> node21
+    node12 --> node22

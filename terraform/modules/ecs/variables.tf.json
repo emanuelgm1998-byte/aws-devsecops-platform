@@ -1,0 +1,81 @@
+{
+  "variable": {
+    "name": {
+      "description": "name.",
+      "type": "string"
+    },
+    "region": {
+      "description": "region.",
+      "type": "string"
+    },
+    "vpc_id": {
+      "description": "vpc id.",
+      "type": "string"
+    },
+    "private_subnet_ids": {
+      "description": "private subnet ids.",
+      "type": "list(string)"
+    },
+    "public_subnet_ids": {
+      "description": "public subnet ids.",
+      "type": "list(string)",
+      "default": []
+    },
+    "security_group_ids": {
+      "description": "security group ids.",
+      "type": "list(string)",
+      "default": []
+    },
+    "enable_load_balancer": {
+      "description": "enable load balancer.",
+      "type": "bool",
+      "default": false
+    },
+    "certificate_arn": {
+      "description": "certificate arn.",
+      "type": "string",
+      "default": ""
+    },
+    "alb_ingress_cidrs": {
+      "description": "alb ingress cidrs.",
+      "type": "list(string)",
+      "default": []
+    },
+    "image_uri": {
+      "description": "image uri.",
+      "type": "string"
+    },
+    "ecr_arn": {
+      "description": "ecr arn.",
+      "type": "string"
+    },
+    "log_group": {
+      "description": "log group.",
+      "type": "string"
+    },
+    "log_stream_arn": {
+      "description": "log stream arn.",
+      "type": "string"
+    },
+    "tags": {
+      "description": "tags.",
+      "type": "map(string)",
+      "default": {}
+    },
+    "alb_logs_bucket": {
+      "type": "string",
+      "description": "Existing S3 bucket name for ALB access logs.",
+      "default": ""
+    },
+    "enable_managed_waf": {
+      "description": "Explicit opt-in for the managed WAF associated with the public ALB.",
+      "type": "bool",
+      "default": false
+    },
+    "waf_logs_arn": {
+      "description": "Existing regional CloudWatch WAF log group ARN.",
+      "type": "string",
+      "default": ""
+    }
+  }
+}

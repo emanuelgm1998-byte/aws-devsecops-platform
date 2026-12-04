@@ -1,0 +1,31 @@
+name: OpenSSF Scorecard
+on:
+  workflow_dispatch:
+  branch_protection_rule:
+  schedule:
+    - cron: "29 4 * * 2"
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    if: github.event.repository.visibility == 'public' && vars.PLATFORM_ENABLE_SCORECARD == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: ossf/scorecard-action@05b42c624433fc40578a4040d5cf5e36ddca8cde
+        with:
+          results_file: results.sarif
+          results_format: sarif
+          publish_results: false
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: scorecard
+          path: results.sarif
+          retention-days: 7

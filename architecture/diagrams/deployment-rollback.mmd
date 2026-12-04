@@ -1,0 +1,27 @@
+flowchart LR
+    subgraph boundary0["PLAN AND APPROVAL"]
+        direction TB
+        node00["Development checks<br/>CI and security complete"]
+        node01["Cloud plan<br/>authorized role<br/>private binary plan"]
+        node02["Approve saved plan<br/>review digest<br/>protected environment"]
+    end
+    subgraph boundary1["GUARDED APPLY"]
+        direction TB
+        node10["Verify plan<br/>SHA-256 · scope<br/>no replacements"]
+        node11["Verify image<br/>ECR digest · Cosign"]
+        node12["Apply and verify<br/>ECS stable primary<br/>circuit breaker"]
+    end
+    subgraph boundary2["RECOVERY"]
+        direction TB
+        node20["Automatic app fallback<br/>ECS circuit breaker"]
+        node21["Manual app rollback<br/>approved signed revision"]
+        node22["Infrastructure recovery<br/>state review<br/>new authorized plan"]
+    end
+    node00 --> node01
+    node01 --> node02
+    node02 --> node10
+    node10 --> node11
+    node11 --> node12
+    node12 --> node20
+    node12 --> node21
+    node12 --> node22

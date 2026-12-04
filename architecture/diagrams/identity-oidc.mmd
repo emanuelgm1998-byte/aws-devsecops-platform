@@ -1,0 +1,27 @@
+flowchart LR
+    subgraph boundary0["TRUSTED GITHUB SUBJECTS"]
+        direction TB
+        node00["Trusted branch<br/>plan job subject"]
+        node01["Protected environment<br/>deploy and publish"]
+        node02["OIDC token<br/>aud: sts.amazonaws.com"]
+    end
+    subgraph boundary1["AWS IAM AND STS"]
+        direction TB
+        node10["Federation provider<br/>exact issuer · aud · sub"]
+        node11["Planning role<br/>scoped reads + lock"]
+        node12["Deployment / publisher<br/>distinct role permissions"]
+    end
+    subgraph boundary2["AUTHORIZED SCOPE"]
+        direction TB
+        node20["S3 state and lock<br/>key-specific access"]
+        node21["Workload resources<br/>customer permissions<br/>and boundary"]
+        node22["Registry push only<br/>publisher role"]
+    end
+    node00 --> node02
+    node01 --> node02
+    node02 --> node10
+    node10 --> node11
+    node10 --> node12
+    node11 --> node20
+    node12 --> node21
+    node12 --> node22

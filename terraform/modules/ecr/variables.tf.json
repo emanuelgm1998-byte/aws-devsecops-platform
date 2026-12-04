@@ -1,0 +1,18 @@
+{
+  "variable": {
+    "name": {
+      "description": "name.",
+      "type": "string"
+    },
+    "kms_key_arn": {
+      "description": "kms key arn.",
+      "type": "string",
+      "default": ""
+    },
+    "tags": {
+      "description": "tags.",
+      "type": "map(string)",
+      "default": {}
+    }
+  }
+}

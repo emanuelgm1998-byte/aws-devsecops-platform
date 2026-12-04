@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520" role="img" aria-labelledby="title">
+<title id="title">Installation and configuration</title>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0l8 4-8 4z" fill="#faad58"/></marker></defs>
+<rect width="1120" height="520" rx="16" fill="#0c1729"/>
+<text x="38" y="46" fill="#ffad58" letter-spacing="2" font-family="system-ui,sans-serif" font-size="13" font-weight="700">AWS DEVSECOPS PLATFORM / 02/07</text>
+<text x="37" y="92" fill="#edf5ff" font-family="system-ui,sans-serif" font-size="34" font-weight="700">Installation and configuration</text>
+<rect x="34" y="118" width="324" height="360" rx="12" fill="#101f32" stroke="#4b647f" stroke-dasharray="5 5"/>
+<text x="49" y="149" fill="#ffad58" font-family="system-ui,sans-serif" font-size="13" letter-spacing="1.2" font-weight="700">DISTRIBUTION</text>
+<rect x="397" y="118" width="324" height="360" rx="12" fill="#101f32" stroke="#4b647f" stroke-dasharray="5 5"/>
+<text x="412" y="149" fill="#ffad58" font-family="system-ui,sans-serif" font-size="13" letter-spacing="1.2" font-weight="700">BUYER WORKSPACE</text>
+<rect x="760" y="118" width="324" height="360" rx="12" fill="#101f32" stroke="#4b647f" stroke-dasharray="5 5"/>
+<text x="775" y="149" fill="#ffad58" font-family="system-ui,sans-serif" font-size="13" letter-spacing="1.2" font-weight="700">DEVELOPMENT MODE</text>
+<path d="M306 245V274" fill="none" stroke="#faad58" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M292 352V381" fill="none" stroke="#faad58" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M343 432H377.5V218H412" fill="none" stroke="#faad58" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M669 245V274" fill="none" stroke="#faad58" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M655 352V381" fill="none" stroke="#faad58" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M706 432H730.5V218H775" fill="none" stroke="#faad58" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M1032 245V274" fill="none" stroke="#faad58" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M1018 352V381" fill="none" stroke="#faad58" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="49" y="167" width="294" height="78" rx="9" fill="#192d47" stroke="#405d7a"/>
+<text x="64" y="192" fill="#eef5ff" font-family="system-ui,sans-serif" font-size="17" font-weight="650">Obtain ZIP</text>
+<text x="64" y="215" fill="#b9cce1" font-family="system-ui,sans-serif" font-size="12.5">verify outer SHA-256</text>
+<rect x="49" y="274" width="294" height="78" rx="9" fill="#192d47" stroke="#405d7a"/>
+<text x="64" y="299" fill="#eef5ff" font-family="system-ui,sans-serif" font-size="17" font-weight="650">Extract archive</text>
+<text x="64" y="322" fill="#b9cce1" font-family="system-ui,sans-serif" font-size="12.5">validate internal hashes</text>
+<rect x="49" y="381" width="294" height="78" rx="9" fill="#192d47" stroke="#405d7a"/>
+<text x="64" y="406" fill="#eef5ff" font-family="system-ui,sans-serif" font-size="17" font-weight="650">Local dependencies</text>
+<text x="64" y="429" fill="#b9cce1" font-family="system-ui,sans-serif" font-size="12.5">Windows or Linux</text>
+<rect x="412" y="167" width="294" height="78" rx="9" fill="#192d47" stroke="#405d7a"/>
+<text x="427" y="192" fill="#eef5ff" font-family="system-ui,sans-serif" font-size="17" font-weight="650">Select profile</text>
+<text x="427" y="215" fill="#b9cce1" font-family="system-ui,sans-serif" font-size="12.5">Starter / Professional</text>
+<text x="427" y="230" fill="#b9cce1" font-family="system-ui,sans-serif" font-size="12.5">Enterprise</text>
+<rect x="412" y="274" width="294" height="78" rx="9" fill="#192d47" stroke="#405d7a"/>
+<text x="427" y="299" fill="#eef5ff" font-family="system-ui,sans-serif" font-size="17" font-weight="650">Central YAML</text>
+<text x="427" y="322" fill="#b9cce1" font-family="system-ui,sans-serif" font-size="12.5">strict schema</text>
+<text x="427" y="337" fill="#b9cce1" font-family="system-ui,sans-serif" font-size="12.5">safe defaults</text>
+<rect x="412" y="381" width="294" height="78" rx="9" fill="#192d47" stroke="#405d7a"/>
+<text x="427" y="406" fill="#eef5ff" font-family="system-ui,sans-serif" font-size="17" font-weight="650">Render inputs</text>
+<text x="427" y="429" fill="#b9cce1" font-family="system-ui,sans-serif" font-size="12.5">Terraform variables</text>
+<text x="427" y="444" fill="#b9cce1" font-family="system-ui,sans-serif" font-size="12.5">CI and policy inputs</text>
+<rect x="775" y="167" width="294" height="78" rx="9" fill="#192d47" stroke="#405d7a"/>
+<text x="790" y="192" fill="#eef5ff" font-family="system-ui,sans-serif" font-size="17" font-weight="650">Preflight</text>
+<text x="790" y="215" fill="#b9cce1" font-family="system-ui,sans-serif" font-size="12.5">dependency capabilities</text>
+<rect x="775" y="274" width="294" height="78" rx="9" fill="#192d47" stroke="#405d7a"/>
+<text x="790" y="299" fill="#eef5ff" font-family="system-ui,sans-serif" font-size="17" font-weight="650">Validate and scan</text>
+<text x="790" y="322" fill="#b9cce1" font-family="system-ui,sans-serif" font-size="12.5">mock AWS providers</text>
+<text x="790" y="337" fill="#b9cce1" font-family="system-ui,sans-serif" font-size="12.5">security tool gates</text>
+<rect x="775" y="381" width="294" height="78" rx="9" fill="#192d47" stroke="#405d7a"/>
+<text x="790" y="406" fill="#eef5ff" font-family="system-ui,sans-serif" font-size="17" font-weight="650">Generate evidence</text>
+<text x="790" y="429" fill="#b9cce1" font-family="system-ui,sans-serif" font-size="12.5">JSON and optional HTML</text>
+<text x="790" y="444" fill="#b9cce1" font-family="system-ui,sans-serif" font-size="12.5">no account access</text>
+</svg>

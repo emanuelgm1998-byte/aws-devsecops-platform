@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520" role="img" aria-labelledby="title">
+<title id="title">DevSecOps pipeline</title>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0l8 4-8 4z" fill="#faad58"/></marker></defs>
+<rect width="1120" height="520" rx="16" fill="#0c1729"/>
+<text x="38" y="46" fill="#ffad58" letter-spacing="2" font-family="system-ui,sans-serif" font-size="13" font-weight="700">AWS DEVSECOPS PLATFORM / 02/07</text>
+<text x="37" y="92" fill="#edf5ff" font-family="system-ui,sans-serif" font-size="34" font-weight="700">DevSecOps pipeline</text>
+<rect x="34" y="118" width="324" height="360" rx="12" fill="#101f32" stroke="#4b647f" stroke-dasharray="5 5"/>
+<text x="49" y="149" fill="#ffad58" font-family="system-ui,sans-serif" font-size="13" letter-spacing="1.2" font-weight="700">SOURCE</text>
+<rect x="397" y="118" width="324" height="360" rx="12" fill="#101f32" stroke="#4b647f" stroke-dasharray="5 5"/>
+<text x="412" y="149" fill="#ffad58" font-family="system-ui,sans-serif" font-size="13" letter-spacing="1.2" font-weight="700">MANDATORY CHECKS</text>
+<rect x="760" y="118" width="324" height="360" rx="12" fill="#101f32" stroke="#4b647f" stroke-dasharray="5 5"/>
+<text x="775" y="149" fill="#ffad58" font-family="system-ui,sans-serif" font-size="13" letter-spacing="1.2" font-weight="700">CONTROLLED OUTPUT</text>
+<path d="M343 198H367.5V198H412" fill="none" stroke="#faad58" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M343 315H372.5V315H412" fill="none" stroke="#faad58" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M343 432H377.5V325H412" fill="none" stroke="#faad58" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M669 245V274" fill="none" stroke="#faad58" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M655 352V381" fill="none" stroke="#faad58" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M706 325H730.5V218H775" fill="none" stroke="#faad58" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M1032 245V274" fill="none" stroke="#faad58" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M706 422H740.5V422H775" fill="none" stroke="#faad58" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="49" y="167" width="294" height="78" rx="9" fill="#192d47" stroke="#405d7a"/>
+<text x="64" y="192" fill="#eef5ff" font-family="system-ui,sans-serif" font-size="17" font-weight="650">Pull request / push</text>
+<text x="64" y="215" fill="#b9cce1" font-family="system-ui,sans-serif" font-size="12.5">untrusted validation</text>
+<rect x="49" y="274" width="294" height="78" rx="9" fill="#192d47" stroke="#405d7a"/>
+<text x="64" y="299" fill="#eef5ff" font-family="system-ui,sans-serif" font-size="17" font-weight="650">Manual delivery</text>
+<text x="64" y="322" fill="#b9cce1" font-family="system-ui,sans-serif" font-size="12.5">trusted branch</text>
+<text x="64" y="337" fill="#b9cce1" font-family="system-ui,sans-serif" font-size="12.5">buyer opt-in</text>
+<rect x="49" y="381" width="294" height="78" rx="9" fill="#192d47" stroke="#405d7a"/>
+<text x="64" y="406" fill="#eef5ff" font-family="system-ui,sans-serif" font-size="17" font-weight="650">Candidate release</text>
+<text x="64" y="429" fill="#b9cce1" font-family="system-ui,sans-serif" font-size="12.5">manual · default branch</text>
+<rect x="412" y="167" width="294" height="78" rx="9" fill="#192d47" stroke="#405d7a"/>
+<text x="427" y="192" fill="#eef5ff" font-family="system-ui,sans-serif" font-size="17" font-weight="650">Reusable validation</text>
+<text x="427" y="215" fill="#b9cce1" font-family="system-ui,sans-serif" font-size="12.5">unit · YAML · mock IaC</text>
+<rect x="412" y="274" width="294" height="78" rx="9" fill="#192d47" stroke="#405d7a"/>
+<text x="427" y="299" fill="#eef5ff" font-family="system-ui,sans-serif" font-size="17" font-weight="650">Reusable security</text>
+<text x="427" y="322" fill="#b9cce1" font-family="system-ui,sans-serif" font-size="12.5">SAST · SCA · secrets</text>
+<text x="427" y="337" fill="#b9cce1" font-family="system-ui,sans-serif" font-size="12.5">IaC · OPA · image</text>
+<rect x="412" y="381" width="294" height="78" rx="9" fill="#192d47" stroke="#405d7a"/>
+<text x="427" y="406" fill="#eef5ff" font-family="system-ui,sans-serif" font-size="17" font-weight="650">Reports</text>
+<text x="427" y="429" fill="#b9cce1" font-family="system-ui,sans-serif" font-size="12.5">sanitized outcomes</text>
+<text x="427" y="444" fill="#b9cce1" font-family="system-ui,sans-serif" font-size="12.5">short retention</text>
+<rect x="775" y="167" width="294" height="78" rx="9" fill="#192d47" stroke="#405d7a"/>
+<text x="790" y="192" fill="#eef5ff" font-family="system-ui,sans-serif" font-size="17" font-weight="650">Review plan</text>
+<text x="790" y="215" fill="#b9cce1" font-family="system-ui,sans-serif" font-size="12.5">encrypted hand-off</text>
+<text x="790" y="230" fill="#b9cce1" font-family="system-ui,sans-serif" font-size="12.5">plan hash</text>
+<rect x="775" y="274" width="294" height="78" rx="9" fill="#192d47" stroke="#405d7a"/>
+<image x="788" y="291" width="43" height="43" href="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iODBweCIgaGVpZ2h0PSI4MHB4IiB2aWV3Qm94PSIwIDAgODAgODAiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8dGl0bGU+SWNvbi1BcmNoaXRlY3R1cmUvNjQvQXJjaF9BV1MtSWRlbnRpdHktYW5kLUFjY2Vzcy1NYW5hZ2VtZW50XzY0PC90aXRsZT4KICAgIDxnIGlkPSJJY29uLUFyY2hpdGVjdHVyZS82NC9BcmNoX0FXUy1JZGVudGl0eS1hbmQtQWNjZXNzLU1hbmFnZW1lbnRfNjQiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogICAgICAgIDxnIGlkPSJJY29uLUFyY2hpdGVjdHVyZS1CRy82NC9TZWN1cml0eS1JZGVudGl0eS1Db21wbGlhbmNlIiBmaWxsPSIjREQzNDRDIj4KICAgICAgICAgICAgPHJlY3QgaWQ9IlJlY3RhbmdsZSIgeD0iMCIgeT0iMCIgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIj48L3JlY3Q+CiAgICAgICAgPC9nPgogICAgICAgIDxwYXRoIGQ9Ik0xNCw1OSBMNjYsNTkgTDY2LDIxIEwxNCwyMSBMMTQsNTkgWiBNNjgsMjAgTDY4LDYwIEM2OCw2MC41NTIgNjcuNTUzLDYxIDY3LDYxIEwxMyw2MSBDMTIuNDQ3LDYxIDEyLDYwLjU1MiAxMiw2MCBMMTIsMjAgQzEyLDE5LjQ0OCAxMi40NDcsMTkgMTMsMTkgTDY3LDE5IEM2Ny41NTMsMTkgNjgsMTkuNDQ4IDY4LDIwIEw2OCwyMCBaIE00NCw0OCBMNTksNDggTDU5LDQ2IEw0NCw0NiBMNDQsNDggWiBNNTcsNDIgTDYyLDQyIEw2Miw0MCBMNTcsNDAgTDU3LDQyIFogTTQ0LDQyIEw1Miw0MiBMNTIsNDAgTDQ0LDQwIEw0NCw0MiBaIE0yOSw0NiBDMjksNDUuNDQ5IDI4LjU1Miw0NSAyOCw0NSBDMjcuNDQ4LDQ1IDI3LDQ1LjQ0OSAyNyw0NiBDMjcsNDYuNTUxIDI3LjQ0OCw0NyAyOCw0NyBDMjguNTUyLDQ3IDI5LDQ2LjU1MSAyOSw0NiBMMjksNDYgWiBNMzEsNDYgQzMxLDQ3LjMwMiAzMC4xNjEsNDguNDAxIDI5LDQ4LjgxNiBMMjksNTEgTDI3LDUxIEwyNyw0OC44MTUgQzI1LjgzOSw0OC40MDEgMjUsNDcuMzAyIDI1LDQ2IEMyNSw0NC4zNDYgMjYuMzQ2LDQzIDI4LDQzIEMyOS42NTQsNDMgMzEsNDQuMzQ2IDMxLDQ2IEwzMSw0NiBaIE0xOSw1My45OTMgTDM2Ljk5NCw1NCBMMzYuOTk2LDUwIEwzMyw1MCBMMzMsNDggTDM2Ljk5Niw0OCBMMzYuOTk4LDQ1IEwzMyw0NSBMMzMsNDMgTDM2Ljk5OSw0MyBMMzcsNDAuMDA3IEwxOS4wMDYsNDAgTDE5LDUzLjk5MyBaIE0yMiwzOC4wMDEgTDM0LDM4LjAwNiBMMzQsMzEgQzM0LjAwMSwyOC42OTcgMzEuMTk3LDI2LjY3NyAyOCwyNi42NzUgTDI3Ljk5NiwyNi42NzUgQzI0LjgwNCwyNi42NzUgMjIuMDA0LDI4LjY5NiAyMi4wMDIsMzEgTDIyLDM4LjAwMSBaIE0xNyw1NC45OTIgTDE3LjAwNiwzOSBDMTcuMDA2LDM4LjczNCAxNy4xMTEsMzguNDggMTcuMjk5LDM4LjI5MiBDMTcuNDg2LDM4LjEwNSAxNy43NDEsMzggMTguMDA2LDM4IEwyMCwzOC4wMDEgTDIwLjAwMiwzMSBDMjAuMDA0LDI3LjUxMiAyMy41OSwyNC42NzUgMjcuOTk2LDI0LjY3NSBMMjgsMjQuNjc1IEMzMi40MTIsMjQuNjc3IDM2LjAwMSwyNy41MTUgMzYsMzEgTDM2LDM4LjAwNyBMMzgsMzguMDA4IEMzOC41NTMsMzguMDA4IDM5LDM4LjQ1NiAzOSwzOS4wMDggTDM4Ljk5NCw1NSBDMzguOTk0LDU1LjI2NiAzOC44ODksNTUuNTIgMzguNzAxLDU1LjcwOCBDMzguNTE0LDU1Ljg5NSAzOC4yNTksNTYgMzcuOTk0LDU2IEwxOCw1NS45OTIgQzE3LjQ0Nyw1NS45OTIgMTcsNTUuNTQ0IDE3LDU0Ljk5MiBMMTcsNTQuOTkyIFogTTYwLDM2IEw2MiwzNiBMNjIsMzQgTDYwLDM0IEw2MCwzNiBaIE00NCwzNiBMNTUsMzYgTDU1LDM0IEw0NCwzNCBMNDQsMzYgWiIgaWQ9IkFXUy1JZGVudGl0eS1hbmQtQWNjZXNzLU1hbmFnZW1lbnRfSWNvbl82NF9TcXVpZCIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgPC9nPgo8L3N2Zz4="/>
+<text x="841" y="299" fill="#eef5ff" font-family="system-ui,sans-serif" font-size="17" font-weight="650">Protected deploy</text>
+<text x="841" y="322" fill="#b9cce1" font-family="system-ui,sans-serif" font-size="12.5">approved environment</text>
+<text x="841" y="337" fill="#b9cce1" font-family="system-ui,sans-serif" font-size="12.5">short-lived identity</text>
+<rect x="775" y="381" width="294" height="78" rx="9" fill="#192d47" stroke="#405d7a"/>
+<text x="790" y="406" fill="#eef5ff" font-family="system-ui,sans-serif" font-size="17" font-weight="650">Distribution artifact</text>
+<text x="790" y="429" fill="#b9cce1" font-family="system-ui,sans-serif" font-size="12.5">ZIP · SHA-256</text>
+<text x="790" y="444" fill="#b9cce1" font-family="system-ui,sans-serif" font-size="12.5">optional provenance</text>
+</svg>

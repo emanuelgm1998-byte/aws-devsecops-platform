@@ -1,0 +1,27 @@
+flowchart LR
+    subgraph boundary0["DISTRIBUTION"]
+        direction TB
+        node00["Obtain ZIP<br/>verify outer SHA-256"]
+        node01["Extract archive<br/>validate internal hashes"]
+        node02["Local dependencies<br/>Windows or Linux"]
+    end
+    subgraph boundary1["BUYER WORKSPACE"]
+        direction TB
+        node10["Select profile<br/>Starter / Professional<br/>Enterprise"]
+        node11["Central YAML<br/>strict schema<br/>safe defaults"]
+        node12["Render inputs<br/>Terraform variables<br/>CI and policy inputs"]
+    end
+    subgraph boundary2["DEVELOPMENT MODE"]
+        direction TB
+        node20["Preflight<br/>dependency capabilities"]
+        node21["Validate and scan<br/>mock AWS providers<br/>security tool gates"]
+        node22["Generate evidence<br/>JSON and optional HTML<br/>no account access"]
+    end
+    node00 --> node01
+    node01 --> node02
+    node02 --> node10
+    node10 --> node11
+    node11 --> node12
+    node12 --> node20
+    node20 --> node21
+    node21 --> node22

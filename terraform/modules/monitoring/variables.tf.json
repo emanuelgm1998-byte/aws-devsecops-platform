@@ -1,0 +1,23 @@
+{
+  "variable": {
+    "name": {
+      "description": "name.",
+      "type": "string"
+    },
+    "retention_days": {
+      "description": "retention days.",
+      "type": "number",
+      "default": 30
+    },
+    "kms_key_arn": {
+      "description": "kms key arn.",
+      "type": "string",
+      "default": ""
+    },
+    "tags": {
+      "description": "tags.",
+      "type": "map(string)",
+      "default": {}
+    }
+  }
+}

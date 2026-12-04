@@ -1,0 +1,83 @@
+{
+  "variable": {
+    "region": {
+      "description": "region.",
+      "type": "string"
+    },
+    "account_id": {
+      "description": "account id.",
+      "type": "string"
+    },
+    "name": {
+      "description": "name.",
+      "type": "string"
+    },
+    "state_bucket": {
+      "description": "state bucket.",
+      "type": "string"
+    },
+    "state_key": {
+      "description": "state key.",
+      "type": "string"
+    },
+    "github_repository": {
+      "description": "github repository.",
+      "type": "string"
+    },
+    "github_branch": {
+      "description": "github branch.",
+      "type": "string",
+      "default": "main"
+    },
+    "deploy_environment": {
+      "description": "deploy environment.",
+      "type": "string"
+    },
+    "existing_provider_arn": {
+      "description": "existing provider arn.",
+      "type": "string",
+      "default": ""
+    },
+    "permissions_boundary_arn": {
+      "description": "permissions boundary arn.",
+      "type": "string"
+    },
+    "plan_policy_json": {
+      "description": "plan policy json.",
+      "type": "string"
+    },
+    "deploy_policy_json": {
+      "description": "deploy policy json.",
+      "type": "string"
+    },
+    "kms_key_arn": {
+      "description": "kms key arn.",
+      "type": "string",
+      "default": ""
+    },
+    "tags": {
+      "description": "tags.",
+      "type": "map(string)",
+      "default": {}
+    },
+    "access_logs_bucket": {
+      "type": "string",
+      "description": "Existing access-log bucket in the state bucket account and region."
+    },
+    "replication_role_arn": {
+      "type": "string",
+      "description": "Existing S3 replication IAM role ARN.",
+      "default": ""
+    },
+    "replica_bucket_arn": {
+      "type": "string",
+      "description": "Existing state replica bucket ARN in a reviewed region.",
+      "default": ""
+    },
+    "replica_kms_key_arn": {
+      "type": "string",
+      "description": "Customer KMS key in the replica region when state uses SSE-KMS.",
+      "default": ""
+    }
+  }
+}

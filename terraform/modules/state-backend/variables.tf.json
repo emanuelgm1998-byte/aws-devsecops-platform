@@ -1,0 +1,37 @@
+{
+  "variable": {
+    "bucket": {
+      "description": "bucket.",
+      "type": "string"
+    },
+    "kms_key_arn": {
+      "description": "kms key arn.",
+      "type": "string",
+      "default": ""
+    },
+    "tags": {
+      "description": "tags.",
+      "type": "map(string)",
+      "default": {}
+    },
+    "access_logs_bucket": {
+      "type": "string",
+      "description": "Existing access-log bucket in the state bucket account and region."
+    },
+    "replication_role_arn": {
+      "type": "string",
+      "description": "Existing S3 replication IAM role ARN.",
+      "default": ""
+    },
+    "replica_bucket_arn": {
+      "type": "string",
+      "description": "Existing state replica bucket ARN in a reviewed region.",
+      "default": ""
+    },
+    "replica_kms_key_arn": {
+      "type": "string",
+      "description": "Customer KMS key in the replica region when state uses SSE-KMS.",
+      "default": ""
+    }
+  }
+}

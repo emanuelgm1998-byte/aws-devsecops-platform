@@ -1,0 +1,15 @@
+/.venv/
+/.tools/
+/.platform/
+/dist/
+/config/platform.yaml
+**/.terraform/
+*.tfstate*
+*.tfplan
+*.tfvars
+*.tfvars.json
+*.key
+*.pem
+**/__pycache__/
+.ruff_cache/
+.pytest_cache/

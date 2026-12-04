@@ -1,0 +1,24 @@
+flowchart LR
+    subgraph boundary0["BOOTSTRAP STACK"]
+        direction TB
+        node00["GitHub OIDC<br/>three roles<br/>exact subjects"]
+        node01["Terraform backend<br/>S3 state · access logs<br/>optional replication"]
+        node02["Optional external trail<br/>status in cloud pre-plan"]
+    end
+    subgraph boundary1["WORKLOAD STACK"]
+        direction TB
+        node10["ECR registry<br/>encrypted<br/>immutable tags"]
+        node11["Optional Fargate<br/>private tasks<br/>circuit breaker"]
+        node12["Application logs<br/>retention · required KMS"]
+    end
+    subgraph boundary2["NETWORK CHOICES"]
+        direction TB
+        node20["Optional HTTPS ALB<br/>ACM · WAF · access logs"]
+        node21["Managed or existing VPC<br/>private subnets<br/>managed flow logs"]
+        node22["External references<br/>subnets · SGs<br/>KMS key"]
+    end
+    node01 --> node10
+    node10 --> node11
+    node11 --> node12
+    node20 --> node11
+    node21 --> node11

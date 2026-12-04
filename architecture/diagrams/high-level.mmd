@@ -1,0 +1,23 @@
+flowchart LR
+    subgraph boundary0["LOCAL WORKSPACE"]
+        direction TB
+        node00["Central YAML<br/>schema and profile<br/>select environment"]
+        node01["Python CLI<br/>install · validate<br/>report · package"]
+        node02["Local evidence<br/>mock tests · scans<br/>deterministic ZIP"]
+    end
+    subgraph boundary1["GITHUB ACTIONS"]
+        direction TB
+        node10["Reusable CI<br/>pull requests<br/>read permissions"]
+        node11["Protected delivery<br/>manual request<br/>GitHub review"]
+        node12["Supply chain<br/>SBOM · attestation<br/>signed digest"]
+    end
+    subgraph boundary2["BUYER AWS ACCOUNT"]
+        direction TB
+        node20["IAM federation<br/>plan · deploy · publish"]
+        node21["State and registry<br/>S3 lock · ECR"]
+        node22["Optional runtime<br/>private ECS tasks"]
+    end
+    node01 --> node10
+    node11 --> node20
+    node12 --> node21
+    node21 --> node22

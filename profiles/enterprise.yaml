@@ -1,0 +1,4 @@
+platform:
+  profile: "enterprise"
+security:
+  policy_as_code: true

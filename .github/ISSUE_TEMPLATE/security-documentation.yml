@@ -1,0 +1,16 @@
+name: Technical issue
+description: Report a reproduction or documentation issue without sensitive data
+title: "[Platform] "
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Platform version, profile and operating system
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Observed behavior and safe reproduction
+    validations:
+      required: true

@@ -1,0 +1,11 @@
+title = "Platform secret policy"
+[extend]
+useDefault = true
+[[allowlists]]
+description = "Toolchain and generated directories outside release source"
+paths = ['''(^|[\\/])\.(git|tools|venv|platform|terraform)([\\/]|$)''']
+[[rules]]
+id = "pem-private-key"
+description = "Private key material"
+regex = '''-----BEGIN (?:RSA |EC |OPENSSH |ENCRYPTED )?PRIVATE KEY-----'''
+keywords = ["PRIVATE KEY"]

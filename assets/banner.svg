@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 270" role="img" aria-labelledby="title">
+  <title id="title">AWS DevSecOps Platform, AWS Architecture Series 02/07</title>
+  <defs>
+    <linearGradient id="bg"><stop stop-color="#0c1729"/><stop offset="1" stop-color="#142d4b"/></linearGradient>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#7a9abb" stroke-opacity=".14"/></pattern>
+  </defs>
+  <rect x="1" y="1" width="1198" height="268" rx="16" fill="url(#bg)" stroke="#304864"/>
+  <path d="M785 1h398q16 0 16 16v236q0 16-16 16H785Z" fill="url(#grid)"/>
+  <path d="M744 1h56l-75 268h-56z" fill="#203a5c" opacity=".44"/>
+  <rect x="63" y="49" width="45" height="4" rx="2" fill="#ff9d39"/>
+  <g font-family="system-ui, Segoe UI, sans-serif">
+    <text x="63" y="86" fill="#ffb46c" font-size="17" font-weight="700" letter-spacing="3">AWS ARCHITECTURE SERIES · 02/07</text>
+    <text x="60" y="155" fill="#f3f8ff" font-size="55" font-weight="750" letter-spacing="-2">AWS DevSecOps Platform</text>
+    <text x="64" y="202" fill="#b9cce1" font-size="23">Secure Software Delivery. Reproducible Infrastructure.</text>
+  </g>
+  <g fill="none" stroke="#5d7c9a" stroke-width="2">
+    <path d="M846 172h49l58-70h98l53 49h48M895 172l58 38h98l53-59M953 102l40 53-40 55M1051 102l-58 53 58 55"/>
+    <path d="M993 66v36m0 107v29m-147-113v47m306-21v38"/>
+  </g>
+  <g fill="#ff9d39">
+    <circle cx="846" cy="172" r="5"/><circle cx="953" cy="102" r="5"/><circle cx="1051" cy="210" r="5"/><circle cx="1152" cy="151" r="5"/>
+    <rect x="980" y="142" width="26" height="26" rx="6" transform="rotate(45 993 155)"/>
+  </g>
+  <g fill="#dcecff"><circle cx="895" cy="172" r="4"/><circle cx="953" cy="210" r="4"/><circle cx="1051" cy="102" r="4"/><circle cx="1104" cy="151" r="4"/></g>
+</svg>

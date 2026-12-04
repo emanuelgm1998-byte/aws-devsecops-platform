@@ -1,0 +1,10 @@
+name: Security quality gates
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gate:
+    uses: ./.github/workflows/reusable-security.yml

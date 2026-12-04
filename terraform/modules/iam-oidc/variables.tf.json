@@ -1,0 +1,58 @@
+{
+  "variable": {
+    "name": {
+      "description": "name.",
+      "type": "string"
+    },
+    "account_id": {
+      "description": "account id.",
+      "type": "string"
+    },
+    "github_repository": {
+      "description": "github repository.",
+      "type": "string"
+    },
+    "github_branch": {
+      "description": "github branch.",
+      "type": "string"
+    },
+    "deploy_environment": {
+      "description": "deploy environment.",
+      "type": "string"
+    },
+    "existing_provider_arn": {
+      "description": "existing provider arn.",
+      "type": "string",
+      "default": ""
+    },
+    "state_bucket_arn": {
+      "description": "state bucket arn.",
+      "type": "string"
+    },
+    "state_key": {
+      "description": "state key.",
+      "type": "string"
+    },
+    "permissions_boundary_arn": {
+      "description": "permissions boundary arn.",
+      "type": "string"
+    },
+    "plan_policy_json": {
+      "description": "plan policy json.",
+      "type": "string"
+    },
+    "deploy_policy_json": {
+      "description": "deploy policy json.",
+      "type": "string"
+    },
+    "tags": {
+      "description": "tags.",
+      "type": "map(string)",
+      "default": {}
+    },
+    "region": {
+      "type": "string",
+      "description": "Region of the authorized release registry."
+    }
+  }
+}

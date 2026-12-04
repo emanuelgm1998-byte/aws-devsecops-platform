@@ -1,0 +1,387 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "platform",
+    "aws",
+    "github",
+    "integration",
+    "infrastructure",
+    "security",
+    "supply_chain",
+    "deployment",
+    "monitoring",
+    "reporting"
+  ],
+  "properties": {
+    "platform": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version",
+        "profile",
+        "mode"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{1,21}[a-z0-9]$"
+        },
+        "version": {
+          "const": "1.0.0"
+        },
+        "profile": {
+          "type": "string",
+          "enum": [
+            "starter",
+            "professional",
+            "enterprise"
+          ]
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "development",
+            "deployment"
+          ]
+        }
+      }
+    },
+    "aws": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "region",
+        "environment",
+        "account_id"
+      ],
+      "properties": {
+        "region": {
+          "type": "string",
+          "pattern": "^[a-z]{2}(?:-[a-z]+)+-[0-9]+$"
+        },
+        "environment": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{1,16}[a-z0-9]$"
+        },
+        "account_id": {
+          "type": "string",
+          "pattern": "^(?:[0-9]{12})?$"
+        }
+      }
+    },
+    "github": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "organization",
+        "repository",
+        "branch"
+      ],
+      "properties": {
+        "organization": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9-]{0,38}$"
+        },
+        "repository": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,99}$"
+        },
+        "branch": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.\\/-]{0,127}$"
+        }
+      }
+    },
+    "integration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "network",
+        "kms_key_arn",
+        "cloudtrail_arn"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "standalone",
+            "existing-repository",
+            "existing-aws",
+            "foundation"
+          ]
+        },
+        "network": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "vpc_id",
+            "private_subnet_ids",
+            "public_subnet_ids",
+            "security_group_ids"
+          ],
+          "properties": {
+            "vpc_id": {
+              "type": "string",
+              "pattern": "^(?:vpc-[0-9a-f]{8,17})?$"
+            },
+            "private_subnet_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^subnet-[0-9a-f]{8,17}$"
+              },
+              "maxItems": 20,
+              "uniqueItems": true
+            },
+            "public_subnet_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^subnet-[0-9a-f]{8,17}$"
+              },
+              "maxItems": 20,
+              "uniqueItems": true
+            },
+            "security_group_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^sg-[0-9a-f]{8,17}$"
+              },
+              "maxItems": 4,
+              "uniqueItems": true
+            }
+          }
+        },
+        "kms_key_arn": {
+          "type": "string",
+          "pattern": "^(?:arn:aws:kms:[a-z0-9-]+:[0-9]{12}:key/[0-9a-f-]+)?$"
+        },
+        "cloudtrail_arn": {
+          "type": "string",
+          "pattern": "^(?:arn:aws:cloudtrail:[a-z0-9-]+:[0-9]{12}:trail/[A-Za-z0-9._-]+)?$"
+        }
+      }
+    },
+    "infrastructure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "create_vpc",
+        "enable_ecr",
+        "enable_ecs",
+        "enable_nat_gateway",
+        "enable_vpc_endpoints",
+        "enable_load_balancer",
+        "confirm_existing_private_connectivity",
+        "vpc_cidr",
+        "certificate_arn",
+        "alb_ingress_cidrs",
+        "image_digest",
+        "alb_logs_bucket",
+        "flow_logs_bucket_arn",
+        "enable_managed_waf",
+        "waf_logs_arn"
+      ],
+      "properties": {
+        "create_vpc": {
+          "type": "boolean"
+        },
+        "enable_ecr": {
+          "type": "boolean"
+        },
+        "enable_ecs": {
+          "type": "boolean"
+        },
+        "enable_nat_gateway": {
+          "type": "boolean"
+        },
+        "enable_vpc_endpoints": {
+          "type": "boolean"
+        },
+        "enable_load_balancer": {
+          "type": "boolean"
+        },
+        "confirm_existing_private_connectivity": {
+          "type": "boolean"
+        },
+        "vpc_cidr": {
+          "type": "string",
+          "pattern": "^[0-9.]+/[0-9]{1,2}$"
+        },
+        "certificate_arn": {
+          "type": "string",
+          "pattern": "^(?:arn:aws:acm:[a-z0-9-]+:[0-9]{12}:certificate/[0-9a-f-]+)?$"
+        },
+        "alb_ingress_cidrs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9.]+/[0-9]{1,2}$"
+          },
+          "maxItems": 20,
+          "uniqueItems": true
+        },
+        "image_digest": {
+          "type": "string",
+          "pattern": "^(?:sha256:[0-9a-f]{64})?$"
+        },
+        "alb_logs_bucket": {
+          "type": "string",
+          "pattern": "^(?:[a-z0-9][a-z0-9.-]{1,61}[a-z0-9])?$"
+        },
+        "flow_logs_bucket_arn": {
+          "type": "string",
+          "pattern": "^(?:arn:aws:s3:::[a-z0-9][a-z0-9.-]{1,61}[a-z0-9])?$"
+        },
+        "enable_managed_waf": {
+          "type": "boolean"
+        },
+        "waf_logs_arn": {
+          "type": "string",
+          "pattern": "^(?:arn:aws:logs:[a-z0-9-]+:[0-9]{12}:log-group:aws-waf-logs-[A-Za-z0-9_./-]+)?$"
+        }
+      }
+    },
+    "security": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sast",
+        "sca",
+        "iac_scanning",
+        "secret_scanning",
+        "container_scanning",
+        "fail_on_critical",
+        "fail_on_high",
+        "policy_as_code"
+      ],
+      "properties": {
+        "sast": {
+          "type": "boolean"
+        },
+        "sca": {
+          "type": "boolean"
+        },
+        "iac_scanning": {
+          "type": "boolean"
+        },
+        "secret_scanning": {
+          "type": "boolean"
+        },
+        "container_scanning": {
+          "type": "boolean"
+        },
+        "fail_on_critical": {
+          "type": "boolean"
+        },
+        "fail_on_high": {
+          "type": "boolean"
+        },
+        "policy_as_code": {
+          "type": "boolean"
+        }
+      }
+    },
+    "supply_chain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "generate_sbom",
+        "sign_artifacts",
+        "verify_signatures"
+      ],
+      "properties": {
+        "generate_sbom": {
+          "type": "boolean"
+        },
+        "sign_artifacts": {
+          "type": "boolean"
+        },
+        "verify_signatures": {
+          "type": "boolean"
+        }
+      }
+    },
+    "deployment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "require_approval",
+        "automatic_apply",
+        "state_bucket"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "require_approval": {
+          "const": true
+        },
+        "automatic_apply": {
+          "const": false
+        },
+        "state_bucket": {
+          "type": "string",
+          "pattern": "^(?:[a-z0-9][a-z0-9-]{1,61}[a-z0-9])?$"
+        }
+      }
+    },
+    "monitoring": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "log_retention_days"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "log_retention_days": {
+          "type": "number",
+          "enum": [
+            30,
+            60,
+            90,
+            120,
+            150,
+            180,
+            365,
+            400,
+            545,
+            731,
+            1096,
+            1827,
+            2192,
+            2557,
+            2922,
+            3288,
+            3653
+          ]
+        }
+      }
+    },
+    "reporting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "json",
+        "html"
+      ],
+      "properties": {
+        "json": {
+          "const": true
+        },
+        "html": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

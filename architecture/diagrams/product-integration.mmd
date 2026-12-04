@@ -1,0 +1,25 @@
+flowchart LR
+    subgraph boundary0["ADOPTION PATHS"]
+        direction TB
+        node00["Standalone<br/>reference repo and API"]
+        node01["Existing Git worktree<br/>vendored quality job<br/>conflict checks"]
+        node02["Existing AWS / foundation<br/>owner-supplied values"]
+    end
+    subgraph boundary1["SHARED CONTRACT"]
+        direction TB
+        node10["Installer<br/>dry-run and preserve"]
+        node11["YAML and profile<br/>schema and dependencies"]
+        node12["External resource IDs<br/>VPC · subnets · SGs<br/>KMS · trail"]
+    end
+    subgraph boundary2["OPERATING BOUNDARIES"]
+        direction TB
+        node20["Application repository<br/>CI and security"]
+        node21["Customer-owned AWS<br/>bootstrap + optional app"]
+        node22["External infrastructure<br/>referenced resources<br/>owner retains control"]
+    end
+    node00 --> node11
+    node01 --> node10
+    node02 --> node12
+    node10 --> node20
+    node11 --> node21
+    node12 --> node22

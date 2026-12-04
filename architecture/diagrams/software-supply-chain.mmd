@@ -1,0 +1,27 @@
+flowchart LR
+    subgraph boundary0["BUILD AND GATE"]
+        direction TB
+        node00["Pinned source<br/>Git commit · lock files"]
+        node01["Container build<br/>digest-pinned base"]
+        node02["Quality gates<br/>Trivy · SCA · other scans"]
+    end
+    subgraph boundary1["APPROVED PUBLISHER"]
+        direction TB
+        node10["ECR registry<br/>immutable commit tag"]
+        node11["Syft inventory<br/>SPDX image SBOM"]
+        node12["Cosign keyless<br/>signature + SBOM<br/>OIDC identity"]
+    end
+    subgraph boundary2["VERIFY AND CONSUME"]
+        direction TB
+        node20["Check ECR image<br/>exact immutable digest"]
+        node21["Check Sigstore evidence<br/>exact workflow identity"]
+        node22["Optional ECS update<br/>referenced digest only"]
+    end
+    node00 --> node01
+    node01 --> node02
+    node02 --> node10
+    node10 --> node11
+    node11 --> node12
+    node12 --> node20
+    node20 --> node21
+    node21 --> node22

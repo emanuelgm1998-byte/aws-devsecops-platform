@@ -1,0 +1,85 @@
+name: Review and apply a saved AWS plan
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: platform-aws-${{ github.repository }}
+  cancel-in-progress: false
+jobs:
+  validation:
+    if: vars.PLATFORM_DEPLOY_ENABLED == 'true' && github.ref_type == 'branch'
+    uses: ./.github/workflows/reusable-ci.yml
+  security:
+    if: vars.PLATFORM_DEPLOY_ENABLED == 'true' && github.ref_type == 'branch'
+    uses: ./.github/workflows/reusable-security.yml
+  plan:
+    needs: [validation, security]
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/terraform-plan.yml
+    with:
+      seal-plan: true
+    secrets:
+      plan-encryption-key: ${{ secrets.PLATFORM_PLAN_KEY }}
+  apply:
+    needs: plan
+    if: vars.PLATFORM_DEPLOY_ENABLED == 'true' && github.ref_type == 'branch' && needs.plan.outputs.plan_digest != ''
+    environment: ${{ needs.plan.outputs.environment }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12.12"
+      - run: python -m pip install --require-hashes -r requirements.txt
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd
+        with:
+          terraform_version: "1.13.5"
+          terraform_wrapper: false
+      - run: python scripts/install_tools.py cosign
+      - name: Validate deployment configuration
+        id: config
+        env:
+          PLATFORM_CONFIGURATION_YAML: ${{ vars.PLATFORM_CONFIGURATION_YAML }}
+          APPROVAL_ENVIRONMENT: ${{ needs.plan.outputs.environment }}
+        run: python scripts/workflow_config.py
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: encrypted-plan-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sealed-plan
+      - name: Recover the reviewed plan
+        shell: bash
+        env:
+          PLAN_KEY: ${{ secrets.PLATFORM_PLAN_KEY }}
+        run: |
+          test "${#PLAN_KEY}" -ge 32
+          mkdir -m 700 "$RUNNER_TEMP/approved-plan"
+          printf '%s\n' "$PLAN_KEY" | gpg --batch --yes --no-symkey-cache --pinentry-mode loopback --passphrase-fd 0 --decrypt --output "$RUNNER_TEMP/review.tar" "$RUNNER_TEMP/sealed-plan/plan.gpg"
+          tar -C "$RUNNER_TEMP/approved-plan" -xf "$RUNNER_TEMP/review.tar" workload.tfplan review.json
+          rm -f "$RUNNER_TEMP/review.tar"
+      - name: Assume the authorized AWS role
+        uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ steps.config.outputs.region }}
+          allowed-account-ids: ${{ steps.config.outputs.account }}
+          unset-current-credentials: true
+          mask-aws-account-id: true
+      - name: Verify evidence and apply the approved plan
+        shell: bash
+        env:
+          ACCOUNT: ${{ steps.config.outputs.account }}
+          DIGEST: ${{ needs.plan.outputs.plan_digest }}
+        run: python -m devsecops deploy --config "$RUNNER_TEMP/deployment.yaml" --confirm-account "$ACCOUNT" --approve-plan "$DIGEST" --plan-directory "$RUNNER_TEMP/approved-plan"
+      - name: Remove transient plan files
+        if: always()
+        shell: bash
+        run: rm -f "$RUNNER_TEMP/approved-plan/workload.tfplan" "$RUNNER_TEMP/review.tar"

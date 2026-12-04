@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "aws-devsecops-platform",
+  "version": "1.0.0",
+  "series": "02/07",
+  "default_mode": "development",
+  "profiles": ["starter", "professional", "enterprise"],
+  "integration_modes": ["standalone", "existing-repository", "existing-aws", "foundation"],
+  "dependencies": ["requirements.txt", "versions.lock", "terraform/bootstrap/.terraform.lock.hcl", "terraform/workload/.terraform.lock.hcl"],
+  "distribution": {"archive": "aws-devsecops-platform-v1.0.0.zip", "internal_checksums": "CONTENTS.sha256", "external_checksums": "checksums.sha256"},
+  "license_status": "owner-approval-pending"
+}

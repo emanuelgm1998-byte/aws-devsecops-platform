@@ -1,0 +1,8 @@
+platform:
+  profile: "starter"
+supply_chain:
+  generate_sbom: false
+  sign_artifacts: false
+  verify_signatures: false
+reporting:
+  html: false

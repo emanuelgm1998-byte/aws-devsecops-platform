@@ -1,0 +1,20 @@
+rules:
+  - id: python-shell-true
+    languages: [python]
+    severity: ERROR
+    message: Pass an argument vector without a shell.
+    pattern: subprocess.$FUNC(..., shell=True, ...)
+  - id: python-unsafe-deserialization
+    languages: [python]
+    severity: ERROR
+    message: Select a safe loader for external input.
+    pattern-either:
+      - pattern: pickle.loads(...)
+      - pattern: yaml.unsafe_load(...)
+  - id: python-tls-verification-disabled
+    languages: [python]
+    severity: ERROR
+    message: Retain TLS certificate verification.
+    pattern-either:
+      - pattern: requests.$FUNC(..., verify=False, ...)
+      - pattern: ssl._create_unverified_context(...)
