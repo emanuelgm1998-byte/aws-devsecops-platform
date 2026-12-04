@@ -1,4 +1,4 @@
-![AWS DevSecOps Platform con un grifo dorado sobre fondo azul marino.](assets/banner.es.svg)
+![AWS DevSecOps Platform con un grifo dorado sobre fondo azul marino.](assets/banner.es.png)
 
 # AWS DevSecOps Platform
 

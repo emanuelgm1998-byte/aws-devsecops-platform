@@ -1,4 +1,4 @@
-![AWS DevSecOps Platform with a gold griffin on a navy background.](assets/banner.svg)
+![AWS DevSecOps Platform with a gold griffin on a navy background.](assets/banner.png)
 
 # AWS DevSecOps Platform
 
