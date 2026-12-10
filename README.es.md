@@ -1,38 +1,60 @@
-![AWS DevSecOps Platform con un grifo dorado sobre fondo azul marino.](assets/banner.es.png)
+![AWS DevSecOps Platform con el grifo dorado](assets/banner.es.png)
 
 # AWS DevSecOps Platform
 
-**Entrega segura de software. Infraestructura reproducible.**
+**Secure Software Delivery. Reproducible Infrastructure.**
 
-Versión 1.0.0 · Serie de arquitectura AWS 02/07 · [English](README.md)
+Candidato de ingeniería 1.0.0 · AWS Architecture Series 02/07 · [English](README.md)
 
-Plataforma reutilizable para que equipos de SaaS e infraestructura validen, empaqueten y entreguen aplicaciones en su propia cuenta AWS. Una configuración YAML alimenta la CLI Python, los workflows reutilizables de GitHub Actions y los módulos Terraform. La validación local comienza sin credenciales AWS y el despliegue futuro requiere una aprobación independiente.
+Plataforma reutilizable para validar, empaquetar y preparar la entrega de aplicaciones en la cuenta AWS del comprador. Una configuración YAML conecta la CLI Python, GitHub Actions y Terraform. La evaluación local comienza sin credenciales AWS.
 
-[Inicio rápido](#inicio-rápido) · [Informe de ingeniería](FINAL-ENGINEERING-REPORT.md) · [Archivos de la versión](https://github.com/emanuelgm1998-byte/aws-devsecops-platform/releases/tag/v1.0.0)
+**Estado de entrega:** implementación y distribución candidatas con validación local. Workflows alojados, firma y despliegue real requieren aceptación adicional. [Informe de ingeniería](FINAL-ENGINEERING-REPORT.md)
 
-## Valor para el equipo
+[Arquitectura](#arquitectura) · [Inicio rápido](#inicio-rápido) · [Validación](#seguridad-y-validación) · [Consultas comerciales](#entrega-y-consultas-comerciales)
 
-Cuando los escaneos, la firma de imágenes y Terraform se administran por separado, cuesta comprobar qué imagen pasó los controles y qué plan se aprobó. La plataforma conecta esas etapas mediante resultados de validación, digests de imagen y un plan guardado cuyo SHA-256 debe coincidir antes de aplicar cambios.
+## Valor para el negocio
+
+Para responsables de ingeniería, equipos de plataforma y consultores que buscan un contrato común entre repositorios, controles y entrega.
+
+| Necesidad | Mecanismo incluido | Utilidad para el equipo |
+| --- | --- | --- |
+| Incorporar repositorios de forma consistente | CLI, esquema, instaladores y plantillas reutilizables | Aplicar una configuración común a proyectos nuevos o existentes. |
+| Revisar evidencia de una versión | Reportes, checksums, SBOM y workflows basados en digest | Inspeccionar los artefactos asociados a una entrega. |
+| Controlar cambios de infraestructura | Roles OIDC separados y revisión del plan guardado | Definir quién revisa, publica y despliega. |
+
+El comprador opera el servicio de entrega. La ejecución alojada, la firma sin claves y el despliegue AWS deben integrarse y verificarse en su entorno.
 
 ## Arquitectura
 
-![Arquitectura del entorno local, GitHub Actions y la cuenta AWS del comprador](architecture/diagrams/high-level.png)
+![Workspace local, GitHub Actions y cuenta AWS del comprador](architecture/diagrams/high-level.png)
 
-El entorno local valida y empaqueta. GitHub Actions coordina los controles y la revisión futura. En AWS, el bootstrap administra el estado S3 y la federación OIDC. El stack de aplicación administra ECR, ECS y la red opcional según la configuración. [Diagramas y archivos editables](architecture/diagrams/README.md)
+El workspace valida configuración, ejecuta controles y genera el ZIP. GitHub Actions define CI, seguridad y aprobaciones. En AWS, Bootstrap administra estado y federación OIDC; una raíz independiente administra registro, red, ECS y registros opcionales.
 
-| Perfil | Alcance |
-| --- | --- |
-| Starter | Instalador local, CI reutilizable, escaneos y reportes JSON sin requerir AWS. |
-| Professional | Agrega reportes HTML, módulos AWS y workflows de publicación firmada y despliegue. |
-| Enterprise | Agrega políticas OPA obligatorias, configuración por entorno y mecanismos de revisión. |
+[Diagramas editables](architecture/diagrams/README.md) · [Pipeline](architecture/diagrams/devsecops-pipeline.svg) · [Identidad OIDC](architecture/diagrams/identity-oidc.svg)
 
-Se puede usar de forma autónoma, integrar en un repositorio existente, referenciar infraestructura AWS o conectar con AWS Secure Cloud Foundation. [Contrato de configuración](docs/CONFIGURATION.md) · [Estimaciones de costos](COST-ESTIMATION.md)
+## Capacidades y perfiles
+
+- CLI y lanzadores Windows/Linux, esquema estricto e integración de repositorios con vista previa.
+- Workflows reutilizables de pruebas, dependencias, secretos, infraestructura y contenedores; políticas OPA en Enterprise.
+- Integridad SHA-256 e inventario SPDX; workflows de firma, SBOM y procedencia para futuros digests ECR.
+- Roles separados para planificar, desplegar y publicar; entrega mediante aprobación del digest del plan guardado.
+- Reportes JSON/HTML, registro de excepciones y procedimientos de recuperación.
+
+| Perfil | Alcance incluido | Uso previsto |
+| --- | --- | --- |
+| Starter | Instalador, CI, controles de seguridad y reporte JSON | Establecer una base de repositorio sin AWS. |
+| Professional | Reporte HTML, entrega Terraform, ECR/ECS opcionales y workflows de firma | Preparar la integración con una cuenta del comprador. |
+| Enterprise | OPA obligatorio y configuración por entorno | Aplicar políticas y revisiones de forma consistente. |
+
+Los perfiles empiezan en Development Mode con recursos cloud desactivados. Se admite uso independiente, repositorio existente, infraestructura propia o integración opcional con AWS Secure Cloud Foundation.
+
+[Configuración](docs/CONFIGURATION.md) · [Versiones y hashes](versions.lock) · [Costos](COST-ESTIMATION.md)
 
 ## Inicio rápido
 
-Desde el proyecto, con Python 3.10–3.14 instalado:
+Usa Python 3.10–3.14 desde la raíz del repositorio o del ZIP extraído.
 
-**Windows PowerShell**
+**PowerShell**
 
 ```powershell
 .\scripts\install.ps1
@@ -40,7 +62,7 @@ Desde el proyecto, con Python 3.10–3.14 instalado:
 .\.venv\Scripts\python.exe -m devsecops validate
 ```
 
-**Linux Bash**
+**Bash**
 
 ```bash
 bash scripts/install.sh
@@ -48,19 +70,54 @@ bash scripts/install.sh
 .venv/bin/python -m devsecops validate
 ```
 
-[Guía operativa en español](docs/GUIA-OPERATIVA.es.md) · [Despliegue futuro autorizado](docs/DEPLOYMENT.md)
+Con el entorno virtual activo, `python -m devsecops install --into PATH --dry-run` permite revisar la incorporación de un repositorio Python/Docker antes de modificarlo.
 
-## Evidencia y distribución
+[Inicio rápido completo](QUICKSTART.md) · [Guía operativa en español](docs/GUIA-OPERATIVA.es.md) · [Despliegue autorizado](docs/DEPLOYMENT.md)
 
-La entrega pasó **26 comprobaciones locales**, incluidas las suites de Python y Terraform simulado. El ZIP se construyó dos veces con el mismo SHA-256 y se verificó tras extraerlo. Trivy analizó un archivo de imagen de referencia sin hallazgos altos o críticos. Quedan pendientes la ejecución nativa en Linux, el arranque con Docker, los workflows alojados, la firma keyless y el despliegue real en AWS.
+## Seguridad y validación
 
-La versión candidata incluye código completo, inventario SPDX y sumas de verificación. La licencia comercial definitiva está pendiente de decisión del propietario. [Informe de ingeniería](FINAL-ENGINEERING-REPORT.md) · [Alcance comercial](docs/COMMERCIAL.md)
+Development Mode bloquea operaciones AWS. La validación Terraform usa backend desactivado y proveedores simulados. La ruta de entrega verifica cuenta, rol, imagen y plan guardado; las eliminaciones y sustituciones requieren un proceso de recuperación separado.
+
+El registro local incluye **26 controles aprobados**, con **11 pruebas Python** y **seis planes Terraform simulados** dentro de ese conjunto. Checkov registró **131 comprobaciones aprobadas, cero fallos y cero omisiones**. Trivy no encontró vulnerabilidades ni secretos altos o críticos en el archivo de imagen de referencia ensamblado localmente. Dos paquetes equivalentes produjeron el mismo SHA-256.
+
+El instalador Windows fue ejercitado. La instalación nativa Linux, la construcción y ejecución con Docker Engine, GitHub alojado, la firma y AWS siguen pendientes. El análisis del archivo de imagen no valida su ejecución como contenedor.
+
+[Evidencia y limitaciones](FINAL-ENGINEERING-REPORT.md) · [Modelo de amenazas](docs/THREAT-MODEL.md) · [AWS Well-Architected](docs/WELL-ARCHITECTED.md)
+
+## Mapa del repositorio
+
+| Ruta | Contenido |
+| --- | --- |
+| [devsecops](devsecops/) | CLI, configuración, instalación y empaquetado |
+| [terraform](terraform/) | Bootstrap, workload y módulos |
+| [workflows](.github/workflows/) | CI, seguridad y entrega controlada |
+| [examples](examples/) | API de referencia y Dockerfile |
+| [docs](docs/) | Configuración, operación y alcance comercial |
+
+## Entrega y consultas comerciales
+
+El candidato v1.0.0 proporciona código y documentación para evaluar una estandarización de entrega.
+
+| Incluido | Por acordar y validar para producción |
+| --- | --- |
+| CLI, instaladores y configuración | Aplicaciones admitidas e incorporación del equipo |
+| CI, seguridad, políticas y workflows de firma | Ejecución alojada, identidad de firma y protecciones |
+| Terraform y ruta de entrega revisada | IAM, cuenta, despliegue y recuperación reales |
+| Archivo fuente, SPDX, checksums y guías | Licencia, aceptación y responsabilidades de soporte |
+
+**Ruta de evaluación:** validar localmente → revisar la incorporación con `--dry-run` → inspeccionar evidencia y configuración → acordar una integración AWS controlada.
+
+[Descargar candidato v1.0.0](https://github.com/emanuelgm1998-byte/aws-devsecops-platform/releases/tag/v1.0.0) · [Alcance comercial](docs/COMMERCIAL.md) · [Estado de licencia](LICENSE)
+
+Los archivos de cada release son versiones fijas; la rama principal puede contener documentación posterior. La distribución comercial requiere una licencia aprobada por el propietario.
+
+Para definir un proyecto, [contacta a Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica el uso previsto, tu entorno actual y los criterios de aceptación. Licencia, implementación, precio y soporte se acuerdan por separado. El repositorio no incluye un servicio gestionado ni un SLA.
 
 ## Autor y credenciales
 
 **Emanuel Gonzalez Michea** · [GitHub](https://github.com/emanuelgm1998-byte) · [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
 
-Selecciona un sello para verificar la credencial en Credly.
+Selecciona una insignia para verificar la credencial en Credly.
 
-<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" width="126" height="126" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a>
-<a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" width="126" height="126" alt="CompTIA Security+ ce Certification" title="CompTIA Security+ ce Certification"></a>
+<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" width="126" height="126" alt="AWS Certified Developer – Associate"></a>
+<a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" width="126" height="126" alt="CompTIA Security+ ce Certification"></a>

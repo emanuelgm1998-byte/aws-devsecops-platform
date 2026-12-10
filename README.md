@@ -4,15 +4,25 @@
 
 **Secure Software Delivery. Reproducible Infrastructure.**
 
-Version 1.0.0 · AWS Architecture Series 02/07 · [Español](README.es.md)
+Engineering candidate 1.0.0 · AWS Architecture Series 02/07 · [Español](README.es.md)
 
 A reusable DevSecOps platform for teams that need to validate, package and deliver applications into their own AWS accounts. One YAML configuration drives a Python CLI, reusable GitHub Actions and modular Terraform. Local validation starts without AWS credentials. Cloud delivery is a separate, reviewed operation.
 
-[Quick start](#quick-start) · [Architecture](#architecture) · [Validation evidence](FINAL-ENGINEERING-REPORT.md) · [Release assets](https://github.com/emanuelgm1998-byte/aws-devsecops-platform/releases/tag/v1.0.0)
+**Delivery status:** locally validated implementation and distribution candidate. Hosted workflows, signing and live AWS deployment await acceptance. [Engineering evidence](FINAL-ENGINEERING-REPORT.md)
 
-## Business use
+[Architecture](#architecture) · [Quick start](#quick-start) · [Validation](#security-and-assurance) · [Commercial enquiries](#delivery-and-commercial-enquiries)
 
-SaaS and platform teams often adopt CI, scanners, image signing and AWS deployment separately. The resulting handoffs make it harder to establish which image passed security checks, which infrastructure plan was approved and which identity executed it. This platform gives those handoffs a shared configuration and verifiable artifacts. Teams can start with repository security checks and add AWS delivery when account ownership, cost controls and approval policies are in place.
+## Business value
+
+For engineering leads, platform teams and consultants standardizing how software moves from a repository to a buyer-operated AWS account. One configuration connects local validation, reusable checks, release artifacts and infrastructure review.
+
+| Team need | Delivered mechanism | Practical value |
+| --- | --- | --- |
+| Consistent repository onboarding | Schema-driven CLI, installers and reusable workflow templates | Apply a repeatable delivery contract to new and existing repositories. |
+| Traceable release decisions | Security reports, checksums, SBOM and digest-based workflow definitions | Inspect the evidence associated with a proposed release. |
+| Controlled infrastructure changes | Separate OIDC roles and an approved saved-plan handoff | Define who reviews, publishes and deploys each change. |
+
+Local evaluation is available today. Hosted workflows, keyless signing and AWS delivery require customer integration and live acceptance. The repository supplies source and automation; the buyer operates the delivery service.
 
 ## Architecture
 
@@ -83,9 +93,24 @@ The Windows installer was exercised locally. Linux-native installation, Docker-e
 | [examples/](examples/) | Reference HTTP application and Dockerfile |
 | [docs/](docs/) | Configuration, deployment, operations and commercial guidance |
 
-## Commercial use
+## Delivery and commercial enquiries
 
-The v1.0.0 distribution candidate includes the complete source, an SPDX inventory and per-file checksums. Obtain the ZIP and outer checksum from the [release assets](https://github.com/emanuelgm1998-byte/aws-devsecops-platform/releases/tag/v1.0.0). The buyer operates the infrastructure in their own account. Final commercial licensing and redistribution terms remain subject to the owner’s decision. [Commercial scope](docs/COMMERCIAL.md) · [License status](LICENSE)
+The v1.0.0 distribution candidate provides a configurable starting point for delivery standardization and implementation engagements.
+
+| Included in this edition | To agree and validate for production |
+| --- | --- |
+| Python CLI, installers, configuration and repository onboarding | Supported application stacks and team onboarding scope |
+| Reusable CI/security, policy and supply-chain workflow definitions | Hosted execution, signing identity and repository protections |
+| Bootstrap/workload Terraform and reviewed delivery path | Customer IAM, account integration and real deployment/rollback |
+| Source archive, SPDX inventory, per-file checksums and runbooks | License, acceptance criteria and support responsibilities |
+
+**Evaluation path:** run local validation → preview onboarding with `--dry-run` → review the evidence and configuration → scope a controlled AWS integration.
+
+[Download the distribution candidate](https://github.com/emanuelgm1998-byte/aws-devsecops-platform/releases/tag/v1.0.0) · [Commercial scope](docs/COMMERCIAL.md) · [License status](LICENSE)
+
+Release assets are versioned snapshots; the default branch may contain newer documentation. Commercial distribution rights require a separate owner-approved license.
+
+To scope an engagement, [contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) with your intended use, existing environment and acceptance requirements. Licensing, implementation, pricing and support are agreed separately; no managed service or SLA is included by this repository.
 
 ## Author and credentials
 
