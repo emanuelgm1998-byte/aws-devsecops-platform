@@ -12,6 +12,18 @@ Plataforma reutilizable para validar, empaquetar y preparar la entrega de aplica
 
 [Arquitectura](#arquitectura) · [Inicio rápido](#inicio-rápido) · [Validación](#seguridad-y-validación) · [Consultas comerciales](#entrega-y-consultas-comerciales)
 
+## Encaje comercial
+
+**Hacer la entrega de software repetible, verificable y con responsabilidades claras.**
+
+**Cliente objetivo:** Equipos de ingeniería que estandarizan repositorios y entregas.
+
+**Entregable actual:** CLI configurable, verificaciones reutilizables y flujos de entrega revisados.
+
+**Estado de compra técnica:** Candidato validado localmente; entrega alojada y firma pendientes de aceptación.
+
+[Alcance, evaluación y criterios de aceptación](COMMERCIAL-BRIEF.es.md) · [Conversar sobre tu proyecto](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+
 ## Valor para el negocio
 
 Para responsables de ingeniería, equipos de plataforma y consultores que buscan un contrato común entre repositorios, controles y entrega.

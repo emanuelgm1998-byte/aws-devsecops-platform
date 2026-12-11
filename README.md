@@ -12,6 +12,18 @@ A reusable DevSecOps platform for teams that need to validate, package and deliv
 
 [Architecture](#architecture) · [Quick start](#quick-start) · [Validation](#security-and-assurance) · [Commercial enquiries](#delivery-and-commercial-enquiries)
 
+## Commercial fit
+
+**Make software delivery repeatable, inspectable and accountable.**
+
+**Best fit:** Engineering teams standardizing repository onboarding and delivery.
+
+**Current deliverable:** Configuration-driven CLI, reusable checks and reviewed release workflows.
+
+**Evaluation status:** Locally validated candidate; hosted delivery and signing await acceptance.
+
+[Scope, evaluation and acceptance criteria](COMMERCIAL-BRIEF.md) · [Discuss your project](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+
 ## Business value
 
 For engineering leads, platform teams and consultants standardizing how software moves from a repository to a buyer-operated AWS account. One configuration connects local validation, reusable checks, release artifacts and infrastructure review.
