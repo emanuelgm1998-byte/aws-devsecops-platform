@@ -12,18 +12,6 @@ A reusable DevSecOps platform for teams that need to validate, package and deliv
 
 [Architecture](#architecture) · [Quick start](#quick-start) · [Validation](#security-and-assurance) · [Commercial enquiries](#delivery-and-commercial-enquiries)
 
-## Commercial fit
-
-**Make software delivery repeatable, inspectable and accountable.**
-
-**Best fit:** Engineering teams standardizing repository onboarding and delivery.
-
-**Current deliverable:** Configuration-driven CLI, reusable checks and reviewed release workflows.
-
-**Evaluation status:** Locally validated candidate; hosted delivery and signing await acceptance.
-
-[Scope, evaluation and acceptance criteria](COMMERCIAL-BRIEF.md) · [Discuss your project](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
-
 ## Business value
 
 For engineering leads, platform teams and consultants standardizing how software moves from a repository to a buyer-operated AWS account. One configuration connects local validation, reusable checks, release artifacts and infrastructure review.
@@ -107,6 +95,8 @@ The Windows installer was exercised locally. Linux-native installation, Docker-e
 
 ## Delivery and commercial enquiries
 
+[Commercial brief and proposed pilot](COMMERCIAL-BRIEF.md) · [Compare the AWS solutions](https://github.com/emanuelgm1998-byte/emanuelgm1998-byte/blob/main/SOLUTIONS.md)
+
 The v1.0.0 distribution candidate provides a configurable starting point for delivery standardization and implementation engagements.
 
 | Included in this edition | To agree and validate for production |
@@ -122,7 +112,7 @@ The v1.0.0 distribution candidate provides a configurable starting point for del
 
 Release assets are versioned snapshots; the default branch may contain newer documentation. Commercial distribution rights require a separate owner-approved license.
 
-To scope an engagement, [contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) with your intended use, existing environment and acceptance requirements. Licensing, implementation, pricing and support are agreed separately; no managed service or SLA is included by this repository.
+To scope the pilot, [contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) with the application stack, repository protections, artifact registry, release approvers and target environment. Licensing, implementation, pricing and support are agreed separately; this repository includes no managed service or SLA.
 
 ## Author and credentials
 

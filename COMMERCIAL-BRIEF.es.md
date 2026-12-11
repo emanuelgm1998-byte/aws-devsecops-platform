@@ -1,46 +1,37 @@
-# DevSecOps Platform — ficha comercial
+# AWS DevSecOps Platform — ficha comercial
 
-[English](COMMERCIAL-BRIEF.md) · [Documentación técnica](README.es.md)
+[English](COMMERCIAL-BRIEF.md) · [Documentación técnica](README.es.md) · [Comparar soluciones](https://github.com/emanuelgm1998-byte/emanuelgm1998-byte/blob/main/SOLUTIONS.es.md)
 
-## Decisión que facilita
+## Decisión de negocio
 
-Hacer la entrega de software repetible, verificable y con responsabilidades claras.
+**Establecer un contrato común entre repositorios, controles de seguridad y evidencia de entrega.**
 
-Cliente objetivo: Equipos de ingeniería que estandarizan repositorios y entregas. El propósito de la evaluación es comprobar encaje técnico antes de acordar implementación, licencia o soporte.
+Responsables de ingeniería que incorporan repositorios Python/Docker a una entrega repetible operada por su equipo.
 
-## Alcance disponible
+## Piloto propuesto
 
-CLI configurable, verificaciones reutilizables y flujos de entrega revisados.
+Seleccionar un repositorio y un entorno destino. Revisar la incorporación con `install --into PATH --dry-run`, ejecutar controles locales y definir CI alojada y entrega AWS como etapas explícitas de aceptación.
 
-**Madurez:** Candidato validado localmente; entrega alojada y firma pendientes de aceptación. El README y los informes de validación identifican las pruebas ejecutadas y sus límites. La disponibilidad pública del código no modifica su licencia.
+El comprador aporta el stack de aplicación, las protecciones del repositorio, el registro de artefactos, los revisores de entregas y el entorno destino. El alcance y los entregables se acuerdan antes de intervenir su entorno.
 
-## Ejemplo de evaluación
-
-El comprador aporta: stack de aplicación, protecciones del repositorio, responsables de entrega y cuentas destino. Se selecciona un escenario acotado y se ejecuta la validación local documentada. Los resultados se convierten en una lista de decisiones, dependencias y trabajo pendiente para ese entorno.
-
-## Modalidades para acordar
-
-| Modalidad | Resultado que debe especificarse en la propuesta |
+| Entregable del piloto | Contenido que debe acordarse |
 | --- | --- |
-| Revisión de arquitectura | Alcance, restricciones, decisiones técnicas y backlog priorizado |
-| Piloto acotado | Un escenario, datos autorizados y evidencia de aceptación |
-| Implementación e integración | Adaptación al entorno, pruebas y plan de recuperación |
-| Transferencia operativa | Runbooks, responsables, formación y condiciones de soporte |
+| Incorporación de repositorio | Configuración revisada y diff de vista previa para un repositorio de aplicación |
+| Evidencia de entrega | Reportes de pruebas y seguridad, hashes e inventario de dependencias vinculados al código revisado |
+| Transferencia de entrega | Propiedad de roles, entornos protegidos, aceptación de firma/despliegue y procedimientos de recuperación |
 
-Estas modalidades sirven para definir una propuesta; no constituyen paquetes contratados, precios publicados ni promesas de disponibilidad.
+## Evidencia disponible y aceptación pendiente
 
-## Criterios de aceptación propuestos
+El candidato local incluye CLI, instaladores, workflows reutilizables y Terraform. El registro aprobó 26 controles, que incluyen 11 pruebas Python y seis planes Terraform simulados. Siguen pendientes la ejecución alojada, la firma sin claves, el arranque con Docker Engine y la entrega AWS real. [Consultar el registro técnico](README.es.md#seguridad-y-validación).
 
-Controles locales aprobados; evidencia reproducible; identidad, firma y despliegue alojados demostrados.
+**Criterios propuestos para el entorno del comprador:** Los cambios de incorporación se revisan; los controles locales pasan; la evidencia entre código y artefacto es reproducible; se prueban identidades y protecciones alojadas; una entrega autorizada demuestra firma, despliegue y rollback.
 
-Cada contrato debe concretar alcance, entorno, responsables, evidencia requerida y tratamiento de defectos. Los resultados locales no sustituyen las pruebas en la infraestructura del comprador.
+## Límites del alcance
 
-## Responsabilidades y costos
+El comprador opera el servicio de entrega. Compatibilidad, ejecución alojada e identidad cloud se validan para el repositorio seleccionado; los controles locales no demuestran esas rutas.
 
-El comprador controla sus cuentas, datos, credenciales y autorizaciones. La propuesta debe identificar los recursos creados, los existentes, el propietario del estado y los costos de servicios externos. No se garantizan ahorros, cumplimiento normativo, disponibilidad ni SLA con este repositorio.
+El comprador conserva el control de cuentas, datos, credenciales y autorizaciones. Deben acordarse responsables, costos AWS y de terceros, recuperación y tratamiento de defectos. La licencia vigente del repositorio determina los derechos actuales; servicios profesionales, hosting y soporte requieren términos separados. Este documento no fija precios, SLA ni garantiza ahorros o cumplimiento.
 
-Licencia, servicios profesionales, hosting y soporte se acuerdan por separado. Revisar las condiciones del repositorio antes del uso o la redistribución comercial.
+## Siguiente paso
 
-## Próximo paso
-
-[Contactar a Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) con el problema de negocio, entorno actual, escenario prioritario y criterios de éxito. No enviar secretos ni información de clientes por canales públicos.
+[Conversar sobre el piloto](https://www.linkedin.com/in/emanuel-gonzalez-michea/) con el stack de aplicación, las protecciones del repositorio, el registro de artefactos, los revisores de entregas y el entorno destino. La primera decisión es concretar un escenario y su evidencia de aceptación.

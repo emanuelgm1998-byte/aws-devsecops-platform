@@ -1,46 +1,37 @@
-# DevSecOps Platform — commercial brief
+# AWS DevSecOps Platform — commercial brief
 
-[Español](COMMERCIAL-BRIEF.es.md) · [Technical documentation](README.md)
+[Español](COMMERCIAL-BRIEF.es.md) · [Technical documentation](README.md) · [Compare solutions](https://github.com/emanuelgm1998-byte/emanuelgm1998-byte/blob/main/SOLUTIONS.md)
 
 ## Business decision
 
-Make software delivery repeatable, inspectable and accountable.
+**Establish one delivery contract across repositories, security checks and release evidence.**
 
-Best fit: Engineering teams standardizing repository onboarding and delivery. Evaluation establishes technical fit before an implementation, license or support agreement.
+Engineering leads onboarding Python/Docker repositories into a repeatable, buyer-operated delivery process.
 
-## Available scope
+## Proposed pilot
 
-Configuration-driven CLI, reusable checks and reviewed release workflows.
+Select one repository and one target environment. Preview onboarding with `install --into PATH --dry-run`, run the local checks, then scope hosted CI and AWS delivery as explicit acceptance stages.
 
-**Maturity:** Locally validated candidate; hosted delivery and signing await acceptance. The README and validation reports identify executed checks and their limitations. Public source availability does not change the repository license.
+The buyer supplies the application stack, repository protections, artifact registry, release approvers and target environment. Agree scope and deliverables before changing the buyer's environment.
 
-## Evaluation scenario
-
-The buyer supplies: application stack, repository protections, release ownership and target accounts. Select one bounded scenario and run the documented local validation. Use the evidence to identify decisions, dependencies and remaining integration work for that environment.
-
-## Engagement options to scope
-
-| Option | Outcome to define in a proposal |
+| Pilot deliverable | Content to agree |
 | --- | --- |
-| Architecture review | Constraints, technical decisions and a prioritized implementation backlog |
-| Bounded pilot | One scenario, authorized inputs and acceptance evidence |
-| Implementation and integration | Environment-specific adaptation, tests and a recovery plan |
-| Operational handover | Runbooks, ownership, training and support terms |
+| Repository onboarding | Reviewed configuration and a dry-run diff for one application repository |
+| Release evidence | Test/security reports, package hashes and dependency inventory tied to the reviewed source |
+| Delivery handover | Role ownership, protected environments, signing/deployment acceptance and recovery procedures |
 
-These are proposal structures, not contracted packages, published prices or availability commitments.
+## Available evidence and remaining acceptance
 
-## Proposed acceptance criteria
+The local candidate includes a CLI, installers, reusable workflows and Terraform. Its recorded validation passed 26 checks, including 11 Python tests and six Terraform mock plans. Hosted workflow execution, keyless signing, Docker-engine startup and live AWS delivery remain pending. [Review the technical record](README.md#security-and-assurance).
 
-Local checks pass; release evidence is reproducible; hosted identity, signing and deployment are demonstrated.
+**Proposed criteria for the buyer's environment:** Onboarding changes are reviewed; local checks pass; source-to-artifact evidence can be reproduced; hosted identities and repository protections are tested; an authorized release demonstrates signing, deployment and rollback.
 
-An agreement must specify scope, environment, accountable owners, evidence and defect handling. Local results do not replace acceptance in the buyer's infrastructure.
+## Scope boundaries
 
-## Ownership and commercial boundaries
+The buyer operates the delivery service. Application compatibility, hosted execution and cloud identity must be validated for the selected repository; local checks do not demonstrate those paths.
 
-The buyer controls accounts, data, credentials and authorizations. Identify created and existing resources, state ownership and third-party service costs before integration. This repository guarantees no savings, regulatory certification, availability or SLA.
-
-Licensing, professional services, hosting and support are separate terms. Review the repository license before commercial use or redistribution.
+The buyer controls accounts, data, credentials and authorizations. Agree operational ownership, AWS and third-party costs, recovery and defect handling. The repository's existing license governs current rights; professional services, hosting and support require separate terms. This brief sets no price or SLA and guarantees no savings or compliance outcome.
 
 ## Next step
 
-[Contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) with the business problem, current environment, priority scenario and success criteria. Keep secrets and customer records out of public channels.
+[Discuss the pilot](https://www.linkedin.com/in/emanuel-gonzalez-michea/) with the application stack, repository protections, artifact registry, release approvers and target environment. Start by defining one scenario and the evidence needed to accept it.

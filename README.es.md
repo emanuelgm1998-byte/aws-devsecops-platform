@@ -12,18 +12,6 @@ Plataforma reutilizable para validar, empaquetar y preparar la entrega de aplica
 
 [Arquitectura](#arquitectura) · [Inicio rápido](#inicio-rápido) · [Validación](#seguridad-y-validación) · [Consultas comerciales](#entrega-y-consultas-comerciales)
 
-## Encaje comercial
-
-**Hacer la entrega de software repetible, verificable y con responsabilidades claras.**
-
-**Cliente objetivo:** Equipos de ingeniería que estandarizan repositorios y entregas.
-
-**Entregable actual:** CLI configurable, verificaciones reutilizables y flujos de entrega revisados.
-
-**Estado de compra técnica:** Candidato validado localmente; entrega alojada y firma pendientes de aceptación.
-
-[Alcance, evaluación y criterios de aceptación](COMMERCIAL-BRIEF.es.md) · [Conversar sobre tu proyecto](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
-
 ## Valor para el negocio
 
 Para responsables de ingeniería, equipos de plataforma y consultores que buscan un contrato común entre repositorios, controles y entrega.
@@ -108,6 +96,8 @@ El instalador Windows fue ejercitado. La instalación nativa Linux, la construcc
 
 ## Entrega y consultas comerciales
 
+[Ficha comercial y piloto propuesto](COMMERCIAL-BRIEF.es.md) · [Comparar las soluciones AWS](https://github.com/emanuelgm1998-byte/emanuelgm1998-byte/blob/main/SOLUTIONS.es.md)
+
 El candidato v1.0.0 proporciona código y documentación para evaluar una estandarización de entrega.
 
 | Incluido | Por acordar y validar para producción |
@@ -123,7 +113,7 @@ El candidato v1.0.0 proporciona código y documentación para evaluar una estand
 
 Los archivos de cada release son versiones fijas; la rama principal puede contener documentación posterior. La distribución comercial requiere una licencia aprobada por el propietario.
 
-Para definir un proyecto, [contacta a Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica el uso previsto, tu entorno actual y los criterios de aceptación. Licencia, implementación, precio y soporte se acuerdan por separado. El repositorio no incluye un servicio gestionado ni un SLA.
+Para definir el piloto, [contacta a Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) con el stack de aplicación, las protecciones del repositorio, el registro de artefactos, los revisores de entregas y el entorno destino. Licencia, implementación, precio y soporte se acuerdan por separado; el repositorio no incluye un servicio gestionado ni un SLA.
 
 ## Autor y credenciales
 
