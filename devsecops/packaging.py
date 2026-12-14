@@ -1,10 +1,11 @@
 """Create and verify a deterministic, allowlisted product ZIP."""
 from __future__ import annotations
 
-from hashlib import sha256
 import os
-from pathlib import Path, PurePosixPath
 import tempfile
+from hashlib import sha256
+from io import BytesIO
+from pathlib import Path, PurePosixPath
 from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
 from . import __version__
@@ -16,7 +17,7 @@ SUFFIXES = {".css", ".hcl", ".html", ".json", ".lock", ".md", ".mmd", ".ps1", ".
             ".sh", ".svg", ".tf", ".toml", ".txt", ".yaml", ".yml"}
 ROOT_FILES = {".editorconfig", ".gitattributes", ".gitignore", "LICENSE", "Makefile", "manifest.json",
               "versions.lock", "requirements.txt", "pyproject.toml"}
-DOCS = {"CHANGELOG.md", "CONTRIBUTING.md", "COST-ESTIMATION.md", "FINAL-ENGINEERING-REPORT.md",
+DOCS = {"COMMERCIAL-BRIEF.md", "COMMERCIAL-BRIEF.es.md", "CHANGELOG.md", "CONTRIBUTING.md", "COST-ESTIMATION.md", "FINAL-ENGINEERING-REPORT.md",
         "IMPLEMENTATION-STATUS.md", "PRODUCT.md", "QUICKSTART.md", "README.es.md", "README.md",
         "RELEASE-NOTES.md", "SECURITY.md"}
 
@@ -81,8 +82,15 @@ def package(output: Path, *, sbom: Path | None = None) -> Path:
     return destination
 
 
-def verify(path: Path, *, extract_to: Path | None = None) -> None:
-    with ZipFile(path) as archive:
+def verify(path: Path, *, extract_to: Path | None = None, expected_sha256: str | None = None) -> None:
+    source: Path | BytesIO = path
+    if expected_sha256 is not None:
+        # Verify and extract the same snapshot, even if the file on disk changes.
+        content = path.read_bytes()
+        if sha256(content).hexdigest() != expected_sha256.lower():
+            raise PlatformError("ZIP SHA-256 does not match the expected digest.")
+        source = BytesIO(content)
+    with ZipFile(source) as archive:
         names = archive.namelist()
         if len(names) != len(set(names)) or archive.testzip():
             raise PlatformError("ZIP contains duplicates or corrupt content.")

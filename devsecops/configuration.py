@@ -3,11 +3,11 @@ from __future__ import annotations
 
 import ipaddress
 import json
-from pathlib import Path
 import re
+from pathlib import Path
 
-from jsonschema import Draft202012Validator
 import yaml
+from jsonschema import Draft202012Validator
 
 from .common import ROOT, PlatformError, json_bytes, write_atomic
 

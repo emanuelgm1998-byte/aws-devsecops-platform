@@ -4,9 +4,9 @@ from __future__ import annotations
 import argparse
 import json
 import logging
-from pathlib import Path
 import sys
 import tempfile
+from pathlib import Path
 
 from . import __version__
 from .common import ROOT, PlatformError, json_bytes, workspace_path, write_atomic
@@ -70,6 +70,7 @@ def parser() -> argparse.ArgumentParser:
             cmd.add_argument("--output", type=Path, default=ROOT / "dist")
             cmd.add_argument("--sbom", type=Path)
             cmd.add_argument("--verify", type=Path)
+            cmd.add_argument("--expected-sha256", help="Check against an independently obtained ZIP digest.")
             cmd.add_argument("--extract", type=Path)
     return root
 
@@ -135,8 +136,10 @@ def operate(args) -> int:
         from .packaging import package, verify
         if args.extract and not args.verify:
             raise PlatformError("--extract requires --verify.")
+        if args.expected_sha256 is not None and not args.verify:
+            raise PlatformError("--expected-sha256 requires --verify.")
         if args.verify:
-            verify(args.verify, extract_to=args.extract)
+            verify(args.verify, extract_to=args.extract, expected_sha256=args.expected_sha256)
             print("Package integrity verified.")
         else:
             print(package(args.output, sbom=args.sbom))
@@ -190,7 +193,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.json_log:
             print(json.dumps({"level": "error", "command": args.command, "message": str(exc)}), file=sys.stderr)
         else:
-            logging.error("%s", exc)
+            logging.getLogger(__name__).error("%s", exc)
         return 2
     except KeyboardInterrupt:
         return 130

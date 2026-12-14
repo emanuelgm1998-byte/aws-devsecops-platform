@@ -1,14 +1,14 @@
 """Operator-gated planning, reviewed deployment, publishing and application recovery."""
 from __future__ import annotations
 
+import json
+import os
+import re
+import tempfile
 from base64 import b64encode
 from collections import Counter
 from hashlib import sha256
-import json
-import os
 from pathlib import Path
-import re
-import tempfile
 
 from .common import ROOT, PlatformError, json_bytes, run, terraform_environment, write_atomic
 from .configuration import render

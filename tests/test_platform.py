@@ -1,15 +1,15 @@
 """Safety, compatibility, reproducibility and application regressions."""
-from contextlib import redirect_stderr, redirect_stdout
-from hashlib import sha256
-from http.server import ThreadingHTTPServer
 import io
 import os
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import threading
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from hashlib import sha256
+from http.server import ThreadingHTTPServer
+from pathlib import Path
 from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.request import urlopen
@@ -127,6 +127,17 @@ class ProjectTests(unittest.TestCase):
             self.assertEqual(main(["configure", "--config", str(self.config), "--profile", "starter", "--json-log"]), 2)
         self.assertEqual(self.config.read_bytes(), old)
 
+    def test_distribution_digest_precedes_extraction(self):
+        archive = package(self.path / "release")
+        destination = self.path / "unpacked"
+        for wrong in ("0" * 64, "", "invalid"):
+            with self.assertRaisesRegex(PlatformError, "SHA-256"):
+                verify(archive, expected_sha256=wrong, extract_to=destination)
+            self.assertFalse(destination.exists())
+        digest = sha256(archive.read_bytes()).hexdigest()
+        verify(archive, expected_sha256=digest.upper(), extract_to=destination)
+        self.assertTrue((destination / "README.md").is_file())
+
     def test_distribution(self):
         first = package(self.path / "one")
         second = package(self.path / "two")
@@ -137,6 +148,13 @@ class ProjectTests(unittest.TestCase):
             self.assertFalse(considered(Path(excluded)), excluded)
         directory = self.path / "extracted"
         verify(first, extract_to=directory)
+        for name in ("COMMERCIAL-BRIEF.md", "COMMERCIAL-BRIEF.es.md"):
+            self.assertEqual((directory / name).read_bytes(), (ROOT / name).read_bytes())
+        for workflow in (directory / ".github/workflows").glob("*.yml"):
+            for line in workflow.read_text(encoding="utf-8").splitlines():
+                if "pip install --require-hashes -r " in line:
+                    lockfile = line.split(" -r ", 1)[1].split()[0]
+                    self.assertTrue((directory / lockfile).is_file(), f"{workflow.name}: {lockfile}")
         proc = subprocess.run([sys.executable, "-m", "devsecops", "version"], cwd=directory,
                               check=True, capture_output=True, text=True)
         self.assertEqual(proc.stdout.strip(), "1.0.0")

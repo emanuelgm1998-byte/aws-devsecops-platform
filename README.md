@@ -2,7 +2,7 @@
 
 # AWS DevSecOps Platform
 
-**Secure Software Delivery. Reproducible Infrastructure.**
+**Give every release a reproducible package and an audit trail.**
 
 Engineering candidate 1.0.0 · AWS Architecture Series 02/07 · [Español](README.es.md)
 
@@ -23,6 +23,22 @@ For engineering leads, platform teams and consultants standardizing how software
 | Controlled infrastructure changes | Separate OIDC roles and an approved saved-plan handoff | Define who reviews, publishes and deploys each change. |
 
 Local evaluation is available today. Hosted workflows, keyless signing and AWS delivery require customer integration and live acceptance. The repository supplies source and automation; the buyer operates the delivery service.
+
+### Can another team reproduce the release?
+
+The distribution test builds two ZIP files, compares their SHA-256 hashes and verifies the extracted CLI. It checks that both commercial briefs and the dependency files referenced by the workflows ship with the code. Signing remains a separate acceptance step.
+
+**Run locally** · Python 3.10–3.14 with [requirements.txt](requirements.txt) · [Implementation](devsecops/packaging.py) · [Tests](tests/test_platform.py)
+
+```sh
+python -m unittest discover -s tests -p test_platform.py -k distribution -v
+```
+
+To check a received ZIP before extraction, use an independent digest from the release owner. Replace both placeholders. The digest checks file integrity. Publisher authentication still requires a trusted source.
+
+~~~sh
+python -m devsecops package --verify RELEASE.zip --expected-sha256 SHA256_HEX
+~~~
 
 ## Architecture
 

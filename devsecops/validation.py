@@ -1,13 +1,13 @@
 """Credential-isolated checks and a result model shared by CLI and CI."""
 from __future__ import annotations
 
-from collections import Counter
-from dataclasses import asdict, dataclass
 import json
-from pathlib import Path
 import os
 import sys
 import tempfile
+from collections import Counter
+from dataclasses import asdict, dataclass
+from pathlib import Path
 
 from .common import ROOT, PlatformError, executable, run, terraform_environment, workspace_path
 from .configuration import render

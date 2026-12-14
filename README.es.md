@@ -2,7 +2,7 @@
 
 # AWS DevSecOps Platform
 
-**Secure Software Delivery. Reproducible Infrastructure.**
+**Entrega cada versión con un paquete reproducible y evidencia para auditoría.**
 
 Candidato de ingeniería 1.0.0 · AWS Architecture Series 02/07 · [English](README.md)
 
@@ -23,6 +23,22 @@ Para responsables de ingeniería, equipos de plataforma y consultores que buscan
 | Controlar cambios de infraestructura | Roles OIDC separados y revisión del plan guardado | Definir quién revisa, publica y despliega. |
 
 El comprador opera el servicio de entrega. La ejecución alojada, la firma sin claves y el despliegue AWS deben integrarse y verificarse en su entorno.
+
+### ¿Puede otro equipo reproducir la entrega?
+
+La prueba genera dos archivos ZIP, compara sus hashes SHA-256 y verifica la CLI extraída. Comprueba que el código incluya ambas fichas comerciales y los archivos de dependencias que usan los flujos. La firma requiere una validación aparte.
+
+**Prueba local** · Python 3.10–3.14 con [requirements.txt](requirements.txt) · [Código](devsecops/packaging.py) · [Pruebas](tests/test_platform.py)
+
+```sh
+python -m unittest discover -s tests -p test_platform.py -k distribution -v
+```
+
+Para comprobar un ZIP antes de extraerlo, solicita el hash al responsable de la entrega por un canal independiente. Sustituye ambos valores. El hash comprueba la integridad del archivo. La identidad del autor se verifica por separado.
+
+~~~sh
+python -m devsecops package --verify RELEASE.zip --expected-sha256 SHA256_HEX
+~~~
 
 ## Arquitectura
 

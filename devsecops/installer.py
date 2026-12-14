@@ -1,7 +1,7 @@
 """Idempotent local dependency installation and existing repository integration."""
-from pathlib import Path
 import os
 import sys
+from pathlib import Path
 
 from .common import ROOT, PlatformError, run, workspace_path
 
